@@ -1,11 +1,11 @@
 // weather: the current weather in Eindhoven. One shared result for everyone, refreshed at most
-// every 30 minutes, so the free weatherstack quota is protected. The API key stays on the server.
+// every 8 hours, so the free weatherstack quota (100 calls a month) is protected. The API key stays on the server.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { serveWithCors, json } from '../_shared/online.ts';
 import { mapWeather } from '../_shared/weather-map.ts';
 
-const CACHE_MS = 30 * 60_000;
-/** Off for now: no calls to weatherstack, so the free quota is not used. Turn on when wanted. */
+const CACHE_MS = 8 * 60 * 60_000;
+/** On: live readings from weatherstack. Set to false to stop all calls and return "off" instead. */
 const LIVE_WEATHER = true;
 
 interface CacheRow {

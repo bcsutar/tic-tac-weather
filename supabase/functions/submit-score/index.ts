@@ -4,6 +4,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { previousWinStreak, serveWithCors } from '../_shared/online.ts';
 import { replayGame } from '../../../src/core/replay.ts';
+import { isValidSettings } from '../../../src/core/settings.ts';
 import { scoreGame } from '../../../src/core/gameScore.ts';
 import type { Opponent } from '../../../src/core/score.ts';
 import type { Mark, Position } from '../../../src/core/types.ts';
@@ -35,6 +36,15 @@ function checkPayload(value: unknown): string | null {
   if (!Number.isInteger(p.rows) || !Number.isInteger(p.cols))
     return 'rows and cols must be whole numbers';
   if (!Number.isInteger(p.winLength)) return 'winLength must be a whole number';
+  // Checked before anything is replayed, so a huge board or a short line is refused at once.
+  if (
+    !isValidSettings({
+      rows: p.rows as number,
+      cols: p.cols as number,
+      winLength: p.winLength as number,
+    })
+  )
+    return 'board size or win length is out of range';
   if (p.starter !== 'X' && p.starter !== 'O') return 'starter must be X or O';
   if (!DIFFICULTIES.includes(p.difficulty as (typeof DIFFICULTIES)[number])) {
     return 'difficulty must be easy, medium, hard or local';
@@ -42,7 +52,9 @@ function checkPayload(value: unknown): string | null {
   if (typeof p.playerName !== 'string' || p.playerName.trim() === '')
     return 'playerName is required';
   if (p.playerName.length > NAME_MAX) return 'playerName is too long';
-  if (!Array.isArray(p.moves) || p.moves.length > 100) return 'moves must be a list of up to 100';
+  // A game cannot have more moves than the board has cells.
+  if (!Array.isArray(p.moves) || p.moves.length > (p.rows as number) * (p.cols as number))
+    return 'moves must be a list, with no more moves than the board has cells';
   for (const move of p.moves) {
     const m = move as Record<string, unknown>;
     if (!Number.isInteger(m?.row) || !Number.isInteger(m?.col))

@@ -1,6 +1,6 @@
-/* The weather for Eindhoven. It is read on each page load, from a cookie that lasts 30 minutes.
+/* The weather for Eindhoven. It is read on each page load, from a cookie that lasts 8 hours.
    Only when the cookie has expired does the browser ask the server, and the server keeps its own
-   30-minute cache, so the weatherstack quota is shared by everyone. */
+   8-hour cache, so the weatherstack quota is shared by everyone. */
 import { WEATHER_KEYS } from '../theme/weather';
 import type { WeatherKey } from '../theme/weather';
 import type { WeatherReading } from '../theme/weather';
@@ -9,7 +9,7 @@ import { supabase } from './supabase';
 // v2: the first version could store a fallback reading; a new name ignores those old cookies.
 const COOKIE = 'ttw-weather-v2';
 const CACHEABLE_SOURCES = ['live', 'cache', 'stale'];
-const MAX_AGE_SECONDS = 30 * 60;
+const MAX_AGE_SECONDS = 8 * 60 * 60;
 
 const FALLBACK: WeatherReading = {
   condition: 'cloudy',
