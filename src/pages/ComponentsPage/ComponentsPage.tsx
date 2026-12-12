@@ -30,14 +30,14 @@ import { Cell } from '../../components/molecules/Cell';
 import { ModeCard } from '../../components/molecules/ModeCard';
 import { Modal } from '../../components/molecules/Modal';
 import { PlayerPlate } from '../../components/molecules/PlayerPlate';
-import { ScoreBreakdown } from '../../components/molecules/ScoreBreakdown';
+import { Drawer } from '../../components/molecules/Drawer';
+import { MenuButton } from '../../components/molecules/MenuButton';
 import { SegmentedControl } from '../../components/molecules/SegmentedControl';
 import { StepIndicator } from '../../components/molecules/StepIndicator';
 import { TextField } from '../../components/molecules/TextField';
 import { Board } from '../../components/organisms/Board';
 import { ResultModal } from '../../components/organisms/ResultModal';
 import { ScreenShell } from '../../components/templates/ScreenShell';
-import { scoreBreakdown } from '../../core/score';
 import { createBoard } from '../../core/board';
 import styles from '../Pages.module.css';
 
@@ -51,7 +51,21 @@ interface Entry {
 
 function StepperDemo() {
   const [value, setValue] = useState(3);
-  return <Stepper label="Size" value={value} min={3} max={10} onValueChange={setValue} />;
+  return <Stepper label="Size" value={value} min={3} max={30} onValueChange={setValue} />;
+}
+
+function DrawerDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Open drawer
+      </Button>
+      <Drawer open={open} title="Menu" onClose={() => setOpen(false)}>
+        <p>A drawer from the right edge. Escape or the backdrop closes it.</p>
+      </Drawer>
+    </>
+  );
 }
 
 function SegmentedDemo() {
@@ -242,6 +256,20 @@ const ENTRIES: Entry[] = [
     example: <ModalDemo />,
   },
   {
+    name: 'Drawer',
+    level: 'Molecule',
+    base: 'Base UI: Dialog',
+    props: 'open, title, onClose(), children',
+    example: <DrawerDemo />,
+  },
+  {
+    name: 'MenuButton',
+    level: 'Molecule',
+    base: 'Custom (native button)',
+    props: 'open, onClick()',
+    example: <MenuButton open={false} onClick={() => undefined} />,
+  },
+  {
     name: 'StepIndicator',
     level: 'Molecule',
     base: 'Custom',
@@ -265,24 +293,6 @@ const ENTRIES: Entry[] = [
           onSelect={() => undefined}
         />
       </div>
-    ),
-  },
-  {
-    name: 'ScoreBreakdown',
-    level: 'Molecule',
-    base: 'Custom',
-    props: 'breakdown: ScoreBreakdown',
-    example: (
-      <ScoreBreakdown
-        breakdown={scoreBreakdown({
-          rows: 3,
-          cols: 3,
-          winLength: 3,
-          winnerMoves: 3,
-          consecutiveWins: 1,
-          opponent: 'local',
-        })}
-      />
     ),
   },
   {
