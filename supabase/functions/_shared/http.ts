@@ -8,12 +8,24 @@ export function json(body: unknown, status = 200): Response {
   });
 }
 
-/** Headers that let the browser call the functions from the app's own origin. */
-export const CORS_HEADERS: Record<string, string> = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+/** The only browser origins allowed to call the functions: the live site and the local dev server. */
+const ALLOWED_ORIGINS = [
+  'https://bcsutar.github.io',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+];
+
+/** Headers that let an allowed browser origin call the functions. Other origins get no access. */
+export function corsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get('Origin') ?? '';
+  return {
+    // A request from anywhere else gets the live site's origin, which the browser then refuses.
+    'Access-Control-Allow-Origin': ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    Vary: 'Origin',
+  };
+}
 
 /** Logs a failed request with the function name and the reason. Never log keys or player data. */
 export function logFailure(name: string, reason: string): void {
@@ -26,7 +38,8 @@ export function logFailure(name: string, reason: string): void {
  */
 export function serveWithCors(name: string, handler: (req: Request) => Promise<Response>): void {
   Deno.serve(async (req) => {
-    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
+    if (req.method === 'OPTIONS')
+      return new Response(null, { status: 204, headers: corsHeaders(req) });
     let res: Response;
     let crashed = false;
     try {
@@ -47,7 +60,7 @@ export function serveWithCors(name: string, handler: (req: Request) => Promise<R
       logFailure(name, `${res.status}: ${reason}`);
     }
     const headers = new Headers(res.headers);
-    for (const [name, value] of Object.entries(CORS_HEADERS)) headers.set(name, value);
+    for (const [key, value] of Object.entries(corsHeaders(req))) headers.set(key, value);
     return new Response(res.body, { status: res.status, headers });
   });
 }
