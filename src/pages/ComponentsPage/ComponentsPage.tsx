@@ -479,7 +479,7 @@ export function ComponentsPage() {
       </p>
       {LEVELS.map((level) => (
         <section key={level} className={styles.cards} aria-labelledby={`level-${level}`}>
-          <h2 id={`level-${level}`} className={styles.sectionTitle}>
+          <h2 id={`level-${level}`} className={`${styles.sectionTitle} ${styles.sectionHeading}`}>
             {level}s
           </h2>
           {ENTRIES.filter((entry) => entry.level === level).map((entry) => (

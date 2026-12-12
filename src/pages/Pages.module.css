@@ -59,6 +59,12 @@
   line-height: 1.5;
 }
 
+/* A section heading takes its own full-width line above the cards in its wrapping row. */
+.sectionHeading {
+  flex: 0 0 100%;
+  text-align: center;
+}
+
 .panel {
   display: flex;
   flex-direction: column;
