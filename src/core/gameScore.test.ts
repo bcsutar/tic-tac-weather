@@ -28,8 +28,8 @@ describe('scoreGame', () => {
     expect(scoreGame(createGame(settings), 'hard')).toBeNull();
   });
 
-  it('scores a win against the hard computer as 225', () => {
-    expect(scoreGame(xWinsTopRow, 'hard')?.total).toBe(225);
+  it('scores a 3-move win on 3×3 against medium as 150', () => {
+    expect(scoreGame(xWinsTopRow, 'medium')?.total).toBe(150);
   });
 
   it('does not score a win by the computer', () => {
@@ -49,7 +49,7 @@ describe('scoreGame', () => {
 
 describe('scoreGame streak', () => {
   it('raises the score for a streak of wins', () => {
-    // Streak 3 gives ×1.5: 225 × 1.5 = 337.5, rounded to 338.
-    expect(scoreGame(xWinsTopRow, 'hard', 'X', 3)?.total).toBe(338);
+    // Streak 3 gives ×1.5: 150 × 1.5 = 225.
+    expect(scoreGame(xWinsTopRow, 'medium', 'X', 3)?.total).toBe(225);
   });
 });

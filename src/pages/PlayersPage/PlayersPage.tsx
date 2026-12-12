@@ -26,8 +26,8 @@ const LEVELS: { value: Difficulty; label: string; multiplier: string; text: stri
   {
     value: 'hard',
     label: 'Hard',
-    multiplier: '1.5',
-    text: 'Plays perfectly on 3×3, so the best you can get is a draw.',
+    multiplier: '1.0',
+    text: 'Unbeatable on 3×3: the best you can get is a draw. On bigger boards it plays like medium.',
   },
 ];
 

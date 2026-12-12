@@ -5,17 +5,9 @@ const OPPONENT_FACTOR: Record<Opponent, number> = {
   local: 1,
   easy: 0.6,
   medium: 1,
-  hard: 1.5,
+  // Hard is unbeatable on 3×3 and plays like medium on bigger boards, so it pays like medium.
+  hard: 1,
 };
-
-/**
- * The hard computer plays perfectly on 3×3, so beating it there is worth ×1.5. On a bigger board
- * it can lose, so the same win pays ×1.
- */
-function opponentFactor(opponent: Opponent, rows: number, cols: number): number {
-  if (opponent === 'hard' && !(rows === 3 && cols === 3)) return 1;
-  return OPPONENT_FACTOR[opponent];
-}
 
 /** The grid factor stops growing here. Boards bigger than about 6×6 all pay ×2. */
 export const GRID_CAP = 2;
@@ -56,7 +48,7 @@ export function scoreBreakdown(input: ScoreInput): ScoreBreakdown {
   const line = input.winLength / 3;
   const speed = clamp(1.5 - 0.1 * (input.winnerMoves - input.winLength), 0.7, 1.5);
   const streak = Math.min(2, 1 + 0.25 * (input.consecutiveWins - 1));
-  const opponent = opponentFactor(input.opponent, input.rows, input.cols);
+  const opponent = OPPONENT_FACTOR[input.opponent];
   const total = Math.round(100 * grid * line * speed * streak * opponent);
   return { grid, line, speed, streak, opponent, total };
 }
