@@ -1,10 +1,11 @@
-/** 'human' is an online game, 'local' is two people on one screen. Both pay the person factor. */
+/** 'human' is an online game against a person. 'local' is two people on one screen: it pays less, because
+    one person can farm it alone. */
 export type Opponent = 'human' | 'local' | 'easy' | 'medium' | 'hard';
 
 const OPPONENT_FACTOR: Record<Opponent, number> = {
   // Online games against a person pay the most, so farming the computer is not worth it.
   human: 1.5,
-  local: 1.5,
+  local: 1,
   easy: 0.6,
   medium: 1,
   hard: 1.5,

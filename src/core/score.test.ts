@@ -19,6 +19,10 @@ describe('calculateScore', () => {
     expect(calculateScore({ ...base, opponent: 'hard' })).toBe(225);
   });
 
+  it('gives 150 for the same win on one screen (couch co-op ×1.0)', () => {
+    expect(calculateScore({ ...base, opponent: 'local' })).toBe(150);
+  });
+
   it('gives 90 for the same win against the easy computer', () => {
     expect(calculateScore({ ...base, opponent: 'easy' })).toBe(90);
   });
