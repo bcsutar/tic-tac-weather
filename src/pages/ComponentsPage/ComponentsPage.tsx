@@ -10,7 +10,6 @@ import { ValueChip } from '../../components/molecules/ValueChip';
 import { BoardPreview } from '../../components/organisms/BoardPreview';
 import { InfoPanel } from '../../components/organisms/InfoPanel';
 import { Confetti } from '../../components/organisms/Confetti';
-import { RoomCode } from '../../components/organisms/RoomCode';
 import { WeatherChip } from '../../components/molecules/WeatherChip';
 import { SoundToggle } from '../../components/molecules/SoundToggle';
 import { SiteHeader } from '../../components/organisms/SiteHeader';
@@ -97,7 +96,7 @@ function ModalDemo() {
 
 const SAMPLE_ENTRIES: LeaderboardEntry[] = [
   { id: 'a', name: 'Sample A', board: '4×4', line: 4, score: 490, opponent: 'hard', isNew: false },
-  { id: 'b', name: 'Sample B', board: '3×3', line: 3, score: 334, opponent: 'human', isNew: true },
+  { id: 'b', name: 'Sample B', board: '3×3', line: 3, score: 334, opponent: 'local', isNew: true },
   {
     id: 'c',
     name: 'Sample C',
@@ -253,8 +252,7 @@ const ENTRIES: Entry[] = [
     name: 'ModeCard',
     level: 'Molecule',
     base: 'Custom (native button)',
-    props:
-      'title, description, tag, icon, tone: "local" | "online" | "cpu", selected?, disabled?, onSelect()',
+    props: 'title, description, tag, icon, tone: "local" | "cpu", selected?, disabled?, onSelect()',
     example: (
       <div className={styles.demoCard}>
         <ModeCard
@@ -282,7 +280,7 @@ const ENTRIES: Entry[] = [
           winLength: 3,
           winnerMoves: 3,
           consecutiveWins: 1,
-          opponent: 'human',
+          opponent: 'local',
         })}
       />
     ),
@@ -459,13 +457,6 @@ const ENTRIES: Entry[] = [
     base: 'Custom',
     props: 'none',
     example: <IndexExplainer />,
-  },
-  {
-    name: 'RoomCode',
-    level: 'Organism',
-    base: 'Custom',
-    props: 'code: string (4 letters or digits)',
-    example: <RoomCode code="K7PQ" />,
   },
   {
     name: 'LiveSwitch',

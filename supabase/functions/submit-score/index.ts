@@ -2,7 +2,7 @@
 // The browser sends the moves, never a score. The server replays the moves with the same rules
 // as the game (src/core), works out the winner and the score, and writes the result.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { previousWinStreak, serveWithCors } from '../_shared/online.ts';
+import { previousWinStreak, serveWithCors } from '../_shared/http.ts';
 import { replayGame } from '../../../src/core/replay.ts';
 import { isValidSettings } from '../../../src/core/settings.ts';
 import { scoreGame } from '../../../src/core/gameScore.ts';

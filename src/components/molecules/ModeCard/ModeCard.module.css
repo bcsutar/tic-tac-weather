@@ -43,10 +43,6 @@
   background: var(--color-x);
 }
 
-.online {
-  background: var(--color-o);
-}
-
 .cpu {
   background: var(--color-cpu);
 }
@@ -78,7 +74,7 @@
   top: 12px;
   right: 12px;
   padding: 4px 10px;
-  background: var(--color-online);
+  background: var(--color-live);
   color: var(--color-card);
   font-size: 15px;
   font-weight: 700;

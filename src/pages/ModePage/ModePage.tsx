@@ -14,7 +14,7 @@ export function ModePage() {
 
   const playSoundEffect = useSoundEffect();
 
-  const choose = (mode: 'same-screen' | 'computer' | 'online') => {
+  const choose = (mode: 'same-screen' | 'computer') => {
     playSoundEffect('click');
     updateDraft({ mode });
     navigate('/players');
@@ -33,16 +33,6 @@ export function ModePage() {
           tone="local"
           selected={draft.mode === 'same-screen'}
           onSelect={() => choose('same-screen')}
-        />
-        <ModeCard
-          title="Online"
-          description="Get a room code and play a friend on another device."
-          tag="Room code"
-          inTop10
-          icon="globe"
-          tone="online"
-          selected={draft.mode === 'online'}
-          onSelect={() => choose('online')}
         />
         <ModeCard
           title="Versus CPU"

@@ -6,12 +6,12 @@ import type { Session } from './session';
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
 
 /**
- * Saves a finished computer game or same-screen game once. Online games are saved by the room server.
+ * Saves a finished computer game or same-screen game once.
  * The status is derived from the finished game, so starting a new round resets it.
  */
 export function useSaveScore(session: Session, state: GameState): SaveStatus {
   const finished = state.winner !== null || state.isDraw;
-  const applies = finished && session.mode !== 'online';
+  const applies = finished;
   // The outcome is tied to this game's move list, so a new round never shows an old result.
   const [outcome, setOutcome] = useState<{ moves: GameState['moves']; status: SaveStatus } | null>(
     null,

@@ -4,19 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { App } from './App';
 
 // Flow tests never reach the real database: saving is replaced with a fake.
-vi.mock('./services/rooms', () => ({
-  createRoom: vi.fn(() => Promise.resolve({ code: 'TEST', mark: 'X' })),
-  joinRoom: vi.fn(() => Promise.resolve({ code: 'TEST', mark: 'O' })),
-  fetchRoom: vi.fn(() => Promise.resolve(null)),
-  fetchMoves: vi.fn(() => Promise.resolve([])),
-  fetchRoomsForTest: vi.fn(),
-  playMove: vi.fn(() => Promise.resolve()),
-  pingRoom: vi.fn(() => Promise.resolve()),
-  claimTimeout: vi.fn(() => Promise.resolve()),
-  setBoard: vi.fn(() => Promise.resolve()),
-  subscribeToRoom: vi.fn(() => () => undefined),
-}));
-
 vi.mock('./services/scores', () => ({
   submitScore: vi.fn(() => Promise.resolve({ result: 'win', score: 150 })),
 }));

@@ -31,7 +31,7 @@ describe('ResultModal', () => {
     expect(screen.queryByText(/^\+/)).not.toBeInTheDocument();
   });
 
-  it('leaves out Rematch when no rematch is given (online games)', () => {
+  it('leaves out Rematch when no rematch is given', () => {
     render(<ResultModal {...base} />);
     expect(screen.queryByRole('button', { name: 'Rematch' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Top 10' })).toBeInTheDocument();

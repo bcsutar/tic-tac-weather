@@ -10,7 +10,7 @@ export interface SubmitPayload {
   cols: number;
   winLength: number;
   starter: Mark;
-  difficulty: Exclude<Opponent, 'human'>;
+  difficulty: Opponent;
   playerName: string;
   /** The O player's name. Only used for same-screen games, where O can win. */
   opponentName: string;

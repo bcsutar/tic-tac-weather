@@ -22,7 +22,7 @@ export interface ResultModalProps {
   points: number | null;
   factors: Factor[];
   text: string;
-  /** Leave these out for online games, where a rematch means a new room. */
+  /** Leave these out when a rematch or a board change does not apply. */
   onRematch?: () => void;
   onChangeBoard?: () => void;
   onTop10: () => void;

@@ -10,7 +10,7 @@ export interface ModeCardProps {
   /** Whether games in this mode go into the Top 10. */
   inTop10: boolean;
   icon: PixelIconName;
-  tone: 'local' | 'online' | 'cpu';
+  tone: 'local' | 'cpu';
   selected?: boolean;
   disabled?: boolean;
   onSelect: () => void;

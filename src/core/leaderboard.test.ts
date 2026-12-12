@@ -3,7 +3,7 @@ import { opponentLabel, rankEntries, TOP_COUNT } from './leaderboard.ts';
 import type { LeaderboardEntry } from './leaderboard.ts';
 
 function entry(id: string, score: number): LeaderboardEntry {
-  return { id, name: id, board: '3×3', line: 3, score, opponent: 'human', isNew: false };
+  return { id, name: id, board: '3×3', line: 3, score, opponent: 'local', isNew: false };
 }
 
 describe('rankEntries', () => {
@@ -28,8 +28,8 @@ describe('rankEntries', () => {
 });
 
 describe('opponentLabel', () => {
-  it('tags online games and the computer levels', () => {
-    expect(opponentLabel('human')).toBe('Online');
+  it('tags couch co-op and the computer levels', () => {
+    expect(opponentLabel('local')).toBe('Couch co-op');
     expect(opponentLabel('easy')).toBe('CPU · Easy');
     expect(opponentLabel('hard')).toBe('CPU · Hard');
   });

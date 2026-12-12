@@ -17,15 +17,11 @@ import { useSession } from '../../hooks/session';
 import type { Session } from '../../hooks/session';
 import { isFinished } from '../../core/game';
 import { scoreGame } from '../../core/gameScore';
-import { OnlineGame } from './OnlineGame';
 import styles from '../Pages.module.css';
 
 export function GamePage() {
   const { session } = useSession();
   if (session === null) return <Navigate to="/" replace />;
-  if (session.mode === 'online' && session.room !== null) {
-    return <OnlineGame room={session.room} settings={session.settings} />;
-  }
   return <GameView session={session} />;
 }
 
@@ -40,12 +36,7 @@ function GameView({ session }: { session: Session }) {
 
   const finished = isFinished(state);
   // Same-screen games pay the couch co-op factor, the same factor the server uses.
-  const opponent =
-    session.mode === 'computer'
-      ? session.difficulty
-      : session.mode === 'same-screen'
-        ? 'local'
-        : 'human';
+  const opponent = session.mode === 'computer' ? session.difficulty : 'local';
   const breakdown = scoreGame(state, opponent);
   const computerWon = state.winner === 'O' && session.mode === 'computer';
 

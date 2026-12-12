@@ -1,13 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { SessionContext } from './session';
-import type { Draft, OnlineRoom, Session, SessionValue } from './session';
-import type { GameSettings } from '../core/settings';
-import type { Mark } from '../core/types';
+import type { Draft, Session, SessionValue } from './session';
 
 const INITIAL_DRAFT: Draft = {
   mode: null,
-  room: null,
   names: { X: '', O: '' },
   difficulty: 'medium',
   settings: { rows: 3, cols: 3, winLength: 3 },
@@ -35,7 +32,7 @@ function storeSession(session: Session | null): void {
 }
 
 function toSession(draft: Draft): Session | null {
-  if (draft.mode === null || draft.mode === 'online') return null;
+  if (draft.mode === null) return null;
   const names = { ...draft.names };
   if (draft.mode === 'computer') {
     names.O = `CPU (${draft.difficulty})`;
@@ -45,7 +42,6 @@ function toSession(draft: Draft): Session | null {
     names,
     difficulty: draft.difficulty,
     settings: draft.settings,
-    room: null,
   };
 }
 
@@ -71,16 +67,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return true;
   }, [draft, setSession]);
 
-  const startOnline = useCallback(
-    (room: OnlineRoom, settings: GameSettings, names: Record<Mark, string>) => {
-      setSession({ mode: 'online', names, difficulty: 'medium', settings, room });
-    },
-    [setSession],
-  );
-
   const value = useMemo<SessionValue>(
-    () => ({ draft, updateDraft, session, startGame, startOnline }),
-    [draft, updateDraft, session, startGame, startOnline],
+    () => ({ draft, updateDraft, session, startGame }),
+    [draft, updateDraft, session, startGame],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

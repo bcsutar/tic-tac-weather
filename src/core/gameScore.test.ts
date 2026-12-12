@@ -25,14 +25,10 @@ const xWinsTopRow = playAll([
 
 describe('scoreGame', () => {
   it('returns null while the game is still running', () => {
-    expect(scoreGame(createGame(settings), 'human')).toBeNull();
+    expect(scoreGame(createGame(settings), 'hard')).toBeNull();
   });
 
-  it('scores a human win against a person as 225 on 3×3', () => {
-    expect(scoreGame(xWinsTopRow, 'human')?.total).toBe(225);
-  });
-
-  it('scores a human win against the hard computer as 225', () => {
+  it('scores a win against the hard computer as 225', () => {
     expect(scoreGame(xWinsTopRow, 'hard')?.total).toBe(225);
   });
 
@@ -54,6 +50,6 @@ describe('scoreGame', () => {
 describe('scoreGame streak', () => {
   it('raises the score for a streak of wins', () => {
     // Streak 3 gives ×1.5: 225 × 1.5 = 337.5, rounded to 338.
-    expect(scoreGame(xWinsTopRow, 'human', 'X', 3)?.total).toBe(338);
+    expect(scoreGame(xWinsTopRow, 'hard', 'X', 3)?.total).toBe(338);
   });
 });

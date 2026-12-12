@@ -6,7 +6,7 @@ import type { Mark } from './types.ts';
 
 /**
  * Score for a finished game, or null if it does not count.
- * A win by the computer never counts. A human win counts, with the opponent factor.
+ * A win by the computer never counts. A win by the player counts, with the opponent factor.
  * `humanMark` is the human player's mark; the computer, if any, has the other mark.
  * `consecutiveWins` counts this win and the wins before it in a row (the streak factor).
  */
@@ -21,7 +21,7 @@ export function scoreGame(
 
   const computerMark = otherMark(humanMark);
   // Only a game against the computer has a computer to lose to.
-  if (opponent !== 'human' && opponent !== 'local' && winner === computerMark) return null;
+  if (opponent !== 'local' && winner === computerMark) return null;
 
   return scoreBreakdown({
     rows: state.settings.rows,

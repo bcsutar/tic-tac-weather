@@ -8,7 +8,6 @@ import { BoardPreview } from '../../components/organisms/BoardPreview';
 import { ScreenShell } from '../../components/templates/ScreenShell';
 import { useChrome } from '../../hooks/chrome';
 import { useSession } from '../../hooks/session';
-import { useRoom } from '../../hooks/useRoom';
 import { useSoundEffect } from '../../hooks/useSoundEffect';
 import { scoreBreakdown } from '../../core/score';
 import { MAX_SIZE, MIN_SIZE, MIN_WIN_LENGTH, maxWinLength } from '../../core/settings';
@@ -27,17 +26,14 @@ const PRESETS: [number, number][] = [
 export function BoardSetupPage() {
   const navigate = useNavigate();
   const chrome = useChrome();
-  const roomActions = useRoom();
-  const { draft, updateDraft, startGame, startOnline } = useSession();
+  const { draft, updateDraft, startGame } = useSession();
   const playSoundEffect = useSoundEffect();
   const [tooBigCount, setTooBigCount] = useState(0);
-  const [creating, setCreating] = useState(false);
-  const [createError, setCreateError] = useState<string | null>(null);
 
   if (draft.mode === null) return <Navigate to="/mode" replace />;
 
   const { rows, cols, winLength } = draft.settings;
-  const opponent = draft.mode === 'computer' ? draft.difficulty : 'human';
+  const opponent = draft.mode === 'computer' ? draft.difficulty : 'local';
   // The score of the quickest possible win on this board.
   const preview = scoreBreakdown({
     rows,
@@ -75,36 +71,11 @@ export function BoardSetupPage() {
     });
   };
 
-  // Online: the host sends the board to the server. The server then starts the game.
-  const startOnlineGame = async () => {
-    if (!draft.room || draft.room.mark !== 'X') return;
-    setCreating(true);
-    setCreateError(null);
-    try {
-      await roomActions.setBoard(draft.room.code, rows, cols, winLength);
-      playSoundEffect('click');
-      startOnline(draft.room, draft.settings, { X: draft.names.X.trim(), O: '' });
-      navigate('/game');
-    } catch (cause) {
-      setCreateError(cause instanceof Error ? cause.message : 'Could not start the game');
-    } finally {
-      setCreating(false);
-    }
-  };
-
   const tooBigMessage =
     tooBigCount > 0 ? TOO_BIG_MESSAGES[Math.min(tooBigCount, TOO_BIG_MESSAGES.length) - 1] : null;
 
   return (
-    <ScreenShell
-      {...chrome}
-      steps={
-        draft.mode === 'online'
-          ? ['Mode', 'Players', 'Room', 'Board']
-          : ['Mode', 'Players', 'Board']
-      }
-      currentStep={draft.mode === 'online' ? 3 : 2}
-    >
+    <ScreenShell {...chrome} steps={['Mode', 'Players', 'Board']} currentStep={2}>
       <h1 className={styles.heading}>Pick your board</h1>
       <div className={styles.setupCards}>
         <div className={styles.setupMain}>
@@ -166,37 +137,24 @@ export function BoardSetupPage() {
           <div className={styles.chips}>
             <ValueChip label="Grid" text={`×${preview.grid.toFixed(2)}`} />
             <ValueChip label="Line" text={`×${preview.line.toFixed(2)}`} />
-            {opponent !== 'human' && (
-              <ValueChip label="Opponent" text={`×${preview.opponent.toFixed(2)}`} />
-            )}
+            <ValueChip label="Opponent" text={`×${preview.opponent.toFixed(2)}`} />
           </div>
           <p className={styles.message}>Speed and streak bonuses come on top.</p>
         </div>
       </div>
-      {createError && (
-        <p className={styles.message} role="alert">
-          {createError}
-        </p>
-      )}
       <div className={styles.row}>
-        <Button
-          variant="secondary"
-          onClick={() => navigate(draft.mode === 'online' ? '/room' : '/players')}
-        >
+        <Button variant="secondary" onClick={() => navigate('/players')}>
           Back
         </Button>
         <Button
-          disabled={creating}
           onClick={() => {
-            if (draft.mode === 'online') {
-              void startOnlineGame();
-            } else if (startGame()) {
+            if (startGame()) {
               playSoundEffect('click');
               navigate('/game');
             }
           }}
         >
-          {creating ? 'Starting…' : 'Start game'}
+          Start game
           <span aria-hidden="true">▶</span>
         </Button>
       </div>

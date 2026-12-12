@@ -11,7 +11,7 @@ export interface LeaderboardEntry {
   isNew: boolean;
 }
 
-const DIFFICULTY_NAME: Record<Exclude<Opponent, 'human' | 'local'>, string> = {
+const DIFFICULTY_NAME: Record<Exclude<Opponent, 'local'>, string> = {
   easy: 'Easy',
   medium: 'Medium',
   hard: 'Hard',
@@ -19,7 +19,6 @@ const DIFFICULTY_NAME: Record<Exclude<Opponent, 'human' | 'local'>, string> = {
 
 /** The tag shown on a Top 10 entry: who the game was against. */
 export function opponentLabel(opponent: Opponent): string {
-  if (opponent === 'human') return 'Online';
   if (opponent === 'local') return 'Couch co-op';
   return `CPU · ${DIFFICULTY_NAME[opponent]}`;
 }

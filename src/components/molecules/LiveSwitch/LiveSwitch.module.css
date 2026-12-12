@@ -25,7 +25,7 @@
 }
 
 .root[data-checked] {
-  background: var(--color-online);
+  background: var(--color-live);
 }
 
 .thumb {

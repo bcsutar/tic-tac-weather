@@ -7,16 +7,12 @@ const base = {
   winLength: 3,
   winnerMoves: 3,
   consecutiveWins: 1,
-  opponent: 'human' as const,
+  opponent: 'hard' as const,
 };
 
 describe('calculateScore', () => {
-  it('gives 225 for a three-move win on 3×3 against a person (online ×1.5)', () => {
+  it('gives 225 for a three-move win on 3×3 against the hard computer (×1.5)', () => {
     expect(calculateScore(base)).toBe(225);
-  });
-
-  it('gives 225 for the same win against the hard computer', () => {
-    expect(calculateScore({ ...base, opponent: 'hard' })).toBe(225);
   });
 
   it('gives 150 for the same win on one screen (couch co-op ×1.0)', () => {
@@ -28,12 +24,12 @@ describe('calculateScore', () => {
   });
 
   it('gives a bigger board a bigger score', () => {
-    // 4×4, win length 3, a 4-move win against a person: grid 1.33, speed 1.4, online 1.5 -> 280
+    // 4×4, win length 3, a 4-move win against the hard computer: grid 1.33, speed 1.4, hard 1.5 -> 280
     expect(calculateScore({ ...base, rows: 4, cols: 4, winnerMoves: 4 })).toBe(280);
   });
 
   it('lowers the score for slow wins, but not below the floor', () => {
-    // 12 moves on 3×3 against a person: speed is clamped to 0.7, so 100 × 0.7 × 1.5 -> 105
+    // 12 moves on 3×3 against the hard computer: speed is clamped to 0.7, so 100 × 0.7 × 1.5 -> 105
     expect(calculateScore({ ...base, winnerMoves: 12 })).toBe(105);
   });
 
@@ -62,6 +58,6 @@ describe('grid cap', () => {
     // 20×20 would be sqrt(400/9) = 6.67 without the cap; with it, grid is 2.
     const b = scoreBreakdown({ ...base, rows: 20, cols: 20 });
     expect(b.grid).toBe(2);
-    expect(b.total).toBe(450); // 100 × 2 × 1.5 (quick win) × 1.5 (person)
+    expect(b.total).toBe(450); // 100 × 2 × 1.5 (quick win) × 1.5 (hard computer)
   });
 });

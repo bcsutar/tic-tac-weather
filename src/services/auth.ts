@@ -1,4 +1,4 @@
-/* Players sign in anonymously: they get an account without an email, and scores and rooms belong to it. */
+/* Players sign in anonymously: they get an account without an email, and their scores belong to it. */
 import { supabase } from './supabase';
 
 export async function ensureSignedIn(): Promise<void> {

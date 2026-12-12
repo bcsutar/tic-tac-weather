@@ -39,17 +39,11 @@ export function PlayersPage() {
   if (draft.mode === null) return <Navigate to="/mode" replace />;
 
   const isComputer = draft.mode === 'computer';
-  const isOnline = draft.mode === 'online';
-  const canContinue =
-    draft.names.X.trim() !== '' && (isComputer || isOnline || draft.names.O.trim() !== '');
+  const canContinue = draft.names.X.trim() !== '' && (isComputer || draft.names.O.trim() !== '');
   const level = LEVELS.find((item) => item.value === draft.difficulty) ?? LEVELS[1];
 
   return (
-    <ScreenShell
-      {...chrome}
-      steps={isOnline ? ['Mode', 'Players', 'Room', 'Board'] : ['Mode', 'Players', 'Board']}
-      currentStep={1}
-    >
+    <ScreenShell {...chrome} steps={['Mode', 'Players', 'Board']} currentStep={1}>
       <h1 className={styles.heading}>
         {isComputer ? 'Who is playing?' : 'What should we call you?'}
       </h1>
@@ -60,9 +54,7 @@ export function PlayersPage() {
               <Mark mark="X" size={28} label="X" />
             </span>
             <div>
-              <div className={styles.kicker}>
-                {isOnline ? 'You' : isComputer ? 'You play X' : 'Player X'}
-              </div>
+              <div className={styles.kicker}>{isComputer ? 'You play X' : 'Player X'}</div>
               <div className={styles.cardName}>{draft.names.X || '...'}</div>
             </div>
           </div>
@@ -95,7 +87,7 @@ export function PlayersPage() {
             <p className={styles.message}>{level.text}</p>
             <span className={styles.multiplier}>Your score ×{level.multiplier}</span>
           </div>
-        ) : isOnline ? null : (
+        ) : (
           <div className={styles.playerCard}>
             <div className={styles.cardHead}>
               <span className={styles.markTileO}>
@@ -120,7 +112,7 @@ export function PlayersPage() {
         <Button variant="secondary" onClick={() => navigate('/mode')}>
           Back
         </Button>
-        <Button disabled={!canContinue} onClick={() => navigate(isOnline ? '/room' : '/setup')}>
+        <Button disabled={!canContinue} onClick={() => navigate('/setup')}>
           Next
         </Button>
       </div>

@@ -75,7 +75,7 @@ export function useGame(session: Session): UseGame {
   const { game: state, tally } = match;
   const computerMark: Mark | null = session.mode === 'computer' ? 'O' : null;
   const isComputerTurn = computerMark !== null && !isFinished(state) && state.turn === computerMark;
-  const opponent: Opponent = session.mode === 'computer' ? session.difficulty : 'human';
+  const opponent: Opponent = session.mode === 'computer' ? session.difficulty : 'local';
 
   useEffect(() => {
     if (computerMark === null || !isComputerTurn) return;
