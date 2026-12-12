@@ -1,0 +1,4 @@
+/* Global base styles only. Design tokens go in src/theme/tokens.css. */
+body {
+  margin: 0;
+}
