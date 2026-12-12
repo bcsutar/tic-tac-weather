@@ -105,3 +105,95 @@ describe('chooseComputerMove', () => {
     expect(board[move.row][move.col]).toBeNull();
   });
 });
+
+/** A small seeded random number generator, so the test games are the same on every run. */
+function seededRandom(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Plays one game on a board from a random opening. Returns the winner, or null for a draw. */
+function playSeededGame(
+  seed: number,
+  hardMark: Mark,
+  size: number,
+  winLength: number,
+): Mark | null {
+  const random = seededRandom(seed);
+  let state: GameState = createGame({ rows: size, cols: size, winLength }, 'X');
+  for (let i = 0; i < 4; i += 1) {
+    const empty = state.board.flatMap((row, r) =>
+      row.flatMap((cell, c) => (cell === null ? [{ row: r, col: c }] : [])),
+    );
+    const result = playMove(state, empty[Math.floor(random() * empty.length)]);
+    if (!result.ok) throw new Error(result.reason);
+    state = result.state;
+  }
+  while (!isFinished(state)) {
+    const difficulty = state.turn === hardMark ? 'hard' : 'medium';
+    const move = chooseComputerMove(difficulty, state.board, state.turn, winLength);
+    const result = playMove(state, move);
+    if (!result.ok) throw new Error(result.reason);
+    state = result.state;
+  }
+  return state.winner;
+}
+
+describe('chooseHard on bigger boards', () => {
+  it('beats medium more often than it loses, over 200 seeded games on 5×5', () => {
+    let hardWins = 0;
+    let mediumWins = 0;
+    for (let game = 0; game < 200; game += 1) {
+      // Hard plays X in half the games and O in the other half.
+      const hardMark: Mark = game % 2 === 0 ? 'X' : 'O';
+      const winner = playSeededGame(game + 1, hardMark, 5, 3);
+      if (winner === hardMark) hardWins += 1;
+      else if (winner !== null) mediumWins += 1;
+    }
+    expect(hardWins).toBeGreaterThan(mediumWins);
+  });
+
+  it('blocks a line of two that is open on both sides, when medium would not see the threat', () => {
+    // O has two in a row with room on both sides. It is not an immediate win for O, so the
+    // medium rules do not block it; the search must see that O's next move would make three.
+    const board = parseBoard(['.....', '.....', '.OO..', '.....', '.....']);
+    const move = chooseHard(board, 'X', 3);
+    expect([
+      { row: 2, col: 0 },
+      { row: 2, col: 3 },
+    ]).toContainEqual(move);
+  });
+
+  it('picks the same move every time for the same position', () => {
+    const board = parseBoard(['.....', '..X..', '.....', '..O..', '.....']);
+    const first = chooseHard(board, 'X', 3);
+    for (let i = 0; i < 3; i += 1) {
+      expect(chooseHard(board, 'X', 3)).toEqual(first);
+    }
+  });
+
+  it('takes one move on a 20×20 board in under 200 ms', () => {
+    const rows = Array.from({ length: 20 }, () => '.'.repeat(20));
+    rows[9] = '.'.repeat(8) + 'XOX' + '.'.repeat(9);
+    rows[10] = '.'.repeat(8) + 'OXO' + '.'.repeat(9);
+    rows[11] = '.'.repeat(10) + 'X' + '.'.repeat(9);
+    const board = parseBoard(rows);
+    const start = performance.now();
+    chooseHard(board, 'O', 3);
+    expect(performance.now() - start).toBeLessThan(200);
+  });
+
+  it('takes one move on a 30×30 board in under 200 ms', () => {
+    const rows = Array.from({ length: 30 }, () => '.'.repeat(30));
+    rows[14] = '.'.repeat(13) + 'XO' + '.'.repeat(15);
+    const board = parseBoard(rows);
+    const start = performance.now();
+    chooseHard(board, 'X', 3);
+    expect(performance.now() - start).toBeLessThan(200);
+  });
+});
