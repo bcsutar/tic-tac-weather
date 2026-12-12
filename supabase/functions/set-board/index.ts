@@ -13,7 +13,7 @@ import { maxWinLength, MAX_SIZE, MIN_SIZE } from '../../../src/core/settings.ts'
 const isSize = (n: unknown): n is number =>
   Number.isInteger(n) && (n as number) >= MIN_SIZE && (n as number) <= MAX_SIZE;
 
-serveWithCors(async (req) => {
+serveWithCors('set-board', async (req) => {
   const body = await readBody(req);
   if (body instanceof Response) return body;
   const caller = await authenticate(req);

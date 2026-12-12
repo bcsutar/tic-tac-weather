@@ -11,7 +11,7 @@ import {
   serveWithCors,
 } from '../_shared/online.ts';
 
-serveWithCors(async (req) => {
+serveWithCors('join-room', async (req) => {
   const body = await readBody(req);
   if (body instanceof Response) return body;
   const caller = await authenticate(req);

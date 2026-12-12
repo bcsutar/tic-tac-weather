@@ -13,7 +13,7 @@ import {
 } from '../_shared/online.ts';
 import { isFinished, otherMark, playMove } from '../../../src/core/game.ts';
 
-serveWithCors(async (req) => {
+serveWithCors('play-move', async (req) => {
   const body = await readBody(req);
   if (body instanceof Response) return body;
   const caller = await authenticate(req);

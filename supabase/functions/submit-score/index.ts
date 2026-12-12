@@ -69,7 +69,7 @@ function checkPayload(value: unknown): string | null {
   return null;
 }
 
-serveWithCors(async (req) => {
+serveWithCors('submit-score', async (req) => {
   if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
 
   const authHeader = req.headers.get('Authorization');

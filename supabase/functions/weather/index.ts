@@ -1,7 +1,7 @@
 // weather: the current weather in Eindhoven. One shared result for everyone, refreshed at most
 // every 8 hours, so the free weatherstack quota (100 calls a month) is protected. The API key stays on the server.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { serveWithCors, json } from '../_shared/online.ts';
+import { logFailure, serveWithCors, json } from '../_shared/online.ts';
 import { mapWeather } from '../_shared/weather-map.ts';
 
 const CACHE_MS = 8 * 60 * 60_000;
@@ -34,7 +34,7 @@ async function fetchLive(key: string): Promise<{ condition: string; temperatureC
   };
 }
 
-serveWithCors(async () => {
+serveWithCors('weather', async () => {
   if (!LIVE_WEATHER) {
     return json({ condition: 'cloudy', temperatureC: null, fetchedAt: null, source: 'off' });
   }
@@ -63,15 +63,22 @@ serveWithCors(async () => {
     if (!apiKey) throw new Error('WEATHERSTACK_KEY is not set');
     const live = await fetchLive(apiKey);
     const fetchedAt = new Date().toISOString();
-    await admin.from('weather_cache').upsert({
+    const { error: saveError } = await admin.from('weather_cache').upsert({
       id: 1,
       condition: live.condition,
       temperature_c: live.temperatureC,
       fetched_at: fetchedAt,
     });
+    if (saveError) logFailure('weather', `could not save the reading: ${saveError.message}`);
     return json({ ...live, fetchedAt, source: 'live' });
-  } catch {
+  } catch (cause) {
     // The API is down, or the quota is used up: show the last result, or cloudy if there is none.
+    // The key is removed from the reason first: a failed request can echo the URL that holds it.
+    const reason = cause instanceof Error ? cause.message : String(cause);
+    logFailure(
+      'weather',
+      `weatherstack failed, serving ${cached ? 'the last reading' : 'the fallback'}: ${apiKey ? reason.split(apiKey).join('[key]') : reason}`,
+    );
     if (cached) {
       return json({
         condition: cached.condition,

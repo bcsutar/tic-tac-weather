@@ -207,10 +207,34 @@ export const CORS_HEADERS: Record<string, string> = {
  * Serves a function with CORS: answers the browser's preflight check, and adds the headers to
  * every response. Each function uses this instead of Deno.serve.
  */
-export function serveWithCors(handler: (req: Request) => Promise<Response>): void {
+/** Logs a failed request with the function name and the reason. Never log keys or player data. */
+export function logFailure(name: string, reason: string): void {
+  console.error(`[${name}] ${reason}`);
+}
+
+/** Wraps a function: adds the CORS headers, and logs every failed response with its reason. */
+export function serveWithCors(name: string, handler: (req: Request) => Promise<Response>): void {
   Deno.serve(async (req) => {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
-    const res = await handler(req);
+    let res: Response;
+    let crashed = false;
+    try {
+      res = await handler(req);
+    } catch (cause) {
+      const reason = cause instanceof Error ? cause.message : String(cause);
+      logFailure(name, `500: unexpected error: ${reason}`);
+      res = json({ error: 'Something went wrong' }, 500);
+      crashed = true;
+    }
+    // A crash is already logged above; every other failed response is logged here, once.
+    if (res.status >= 400 && !crashed) {
+      const body = (await res
+        .clone()
+        .json()
+        .catch(() => null)) as { error?: unknown } | null;
+      const reason = typeof body?.error === 'string' ? body.error : 'no reason given';
+      logFailure(name, `${res.status}: ${reason}`);
+    }
     const headers = new Headers(res.headers);
     for (const [name, value] of Object.entries(CORS_HEADERS)) headers.set(name, value);
     return new Response(res.body, { status: res.status, headers });

@@ -14,7 +14,7 @@ import {
 } from '../_shared/online.ts';
 import { otherMark } from '../../../src/core/game.ts';
 
-serveWithCors(async (req) => {
+serveWithCors('claim-timeout', async (req) => {
   const body = await readBody(req);
   if (body instanceof Response) return body;
   const caller = await authenticate(req);
