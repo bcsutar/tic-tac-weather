@@ -1,0 +1,7 @@
+.x {
+  fill: var(--color-x);
+}
+
+.o {
+  fill: var(--color-o);
+}

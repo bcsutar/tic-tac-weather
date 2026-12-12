@@ -1,0 +1,70 @@
+/* Design tokens. Every colour, size and font in the app comes from here. */
+:root {
+  --color-x: #e63950;
+  --color-o: #1479b8;
+  --color-x-light: #ff7184;
+  --color-o-light: #4cc3f5;
+  --color-ink: #1b1b3a;
+  --color-deep: #0b0b1e;
+  --color-header: #2e2e58;
+  --color-primary: #ffc23d;
+  --color-primary-hover: #ffd465;
+  --color-muted: #55556e;
+  --color-card: #ffffff;
+  --color-lavender: #f3eeff;
+  --color-lavender-2: #eeeaf7;
+  --color-lavender-3: #f6f4fc;
+  --color-tile: #f7f5ff;
+  --color-line: #0e7fa8;
+  --color-sun: #ffc23d;
+  --color-cpu: #7c3aed;
+  --color-selected: #fff3c4;
+  --color-gold: #ffc53d;
+  --color-online: #16a34a;
+  --color-silver: #d5dae3;
+  --color-bronze: #e8b48a;
+  --color-drop: #8fb8ff;
+
+  --font-pixel-title: 'Press Start 2P', monospace;
+  --font-pixel-text: 'Pixelify Sans', sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --touch-min: 44px;
+
+  /* Notched border: four offset shadows, no rounded corners. */
+  --pixel-notch:
+    0 -4px 0 var(--color-ink), 0 4px 0 var(--color-ink), -4px 0 0 var(--color-ink),
+    4px 0 0 var(--color-ink);
+  --pixel-shadow: 8px 10px 0 rgba(0, 0, 0, 0.3);
+  /* Bevel for buttons and tiles. */
+  --bevel: inset -4px -4px 0 rgba(0, 0, 0, 0.2), inset 4px 4px 0 rgba(255, 255, 255, 0.55);
+}
+
+body {
+  background: var(--color-lavender);
+  color: var(--color-ink);
+  font-family: var(--font-pixel-text);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+:focus-visible {
+  outline: 4px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

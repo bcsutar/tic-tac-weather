@@ -1,0 +1,1 @@
+export { BoardSetupPage } from './BoardSetupPage';

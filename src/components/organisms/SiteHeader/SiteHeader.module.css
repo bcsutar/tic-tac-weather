@@ -1,0 +1,101 @@
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--color-ink);
+  color: var(--color-card);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  font-family: var(--font-pixel-title);
+  font-size: 11px;
+  color: var(--color-card);
+  text-decoration: none;
+}
+
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 60px;
+  padding: 0 var(--space-4);
+  color: var(--color-card);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 3px 0 0 var(--color-header);
+}
+
+.link:hover {
+  background: var(--color-header);
+}
+
+.desktopOnly {
+  display: flex;
+}
+
+.phoneOnly {
+  display: none;
+}
+
+.drawerLinks {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerLinks .link {
+  min-height: 56px;
+  color: var(--color-ink);
+  box-shadow: none;
+  border-bottom: 3px solid var(--color-lavender-2);
+}
+
+.drawerLinks .link:hover {
+  background: var(--color-selected);
+}
+
+.drawerSound {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  font-weight: 700;
+}
+
+/* Phones: the links and sound move into the drawer; the menu button takes their place. */
+@media (max-width: 640px) {
+  .header {
+    flex-wrap: nowrap;
+  }
+
+  .logo span {
+    display: none;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .phoneOnly {
+    display: flex;
+  }
+}
+
+.drawerSound button {
+  min-width: 44px;
+  min-height: 44px;
+  box-shadow: none;
+}

@@ -1,0 +1,46 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 64px;
+  height: 32px;
+  padding: 4px;
+  border: 0;
+  background: var(--color-lavender-2);
+  box-shadow: var(--pixel-notch);
+  cursor: pointer;
+}
+
+.root[data-checked] {
+  background: var(--color-online);
+}
+
+.thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--color-card);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.18);
+  transition: translate 120ms steps(3);
+}
+
+.root[data-checked] .thumb {
+  translate: 32px 0;
+}
+
+.root:focus-visible {
+  outline: 4px solid var(--color-primary);
+  outline-offset: 2px;
+}

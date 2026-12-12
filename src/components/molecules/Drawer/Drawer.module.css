@@ -1,0 +1,43 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(11, 11, 30, 0.6);
+  transition: opacity 150ms steps(3);
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+/* Slides in from the right, in steps, like the rest of the pixel motion. */
+.popup {
+  position: fixed;
+  z-index: 11;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(320px, 85vw);
+  padding: var(--space-4);
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: -8px 0 0 rgba(0, 0, 0, 0.3);
+  transform: translateX(0);
+  transition: transform 180ms steps(6);
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  transform: translateX(100%);
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-pixel-title);
+  font-size: 14px;
+  font-weight: 400;
+}

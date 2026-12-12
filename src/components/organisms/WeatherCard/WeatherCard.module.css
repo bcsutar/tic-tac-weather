@@ -1,0 +1,51 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-4) 18px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow:
+    var(--pixel-notch),
+    8px 10px 0 rgba(0, 0, 0, 0.3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  background: var(--acc);
+  color: var(--color-card);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.kicker {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.headline {
+  font-family: var(--font-pixel-text);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.note {
+  font-size: 16px;
+  color: var(--color-muted);
+}

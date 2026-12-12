@@ -1,0 +1,46 @@
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  width: min(720px, 100%);
+  margin: 0;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow:
+    var(--pixel-notch),
+    6px 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+.item {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 8px;
+  box-shadow: inset -1px 0 0 var(--color-lavender-2);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.value {
+  margin: 0;
+  font-family: var(--font-pixel-title);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* Phones: two facts per row, so nothing is squeezed. */
+@media (max-width: 640px) {
+  .item {
+    flex: 1 1 45%;
+  }
+}

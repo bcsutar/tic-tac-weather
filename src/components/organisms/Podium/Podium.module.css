@@ -1,0 +1,99 @@
+.podium {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.column {
+  display: flex;
+  flex: 0 1 230px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.medal {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  color: var(--color-ink);
+  font-family: var(--font-pixel-title);
+  font-size: 22px;
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.2),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.5),
+    var(--pixel-notch);
+}
+
+.gold {
+  background: var(--color-gold);
+}
+
+.silver {
+  background: var(--color-silver);
+}
+
+.bronze {
+  background: var(--color-bronze);
+}
+
+.name {
+  font-family: var(--font-pixel-text);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow:
+    var(--pixel-notch),
+    8px 10px 0 rgba(0, 0, 0, 0.3);
+}
+
+.score {
+  font-family: var(--font-pixel-title);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.detail {
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.new {
+  padding: 2px 8px;
+  background: var(--color-ink);
+  color: var(--color-card);
+  font-size: 13px;
+  font-weight: 700;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.tag {
+  padding: 2px 8px;
+  background: var(--color-lavender);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 700;
+}

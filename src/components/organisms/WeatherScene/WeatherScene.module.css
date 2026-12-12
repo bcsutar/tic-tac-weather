@@ -1,0 +1,89 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sky);
+  z-index: 0;
+}
+
+.sun {
+  position: absolute;
+  top: 40px;
+  right: 6%;
+}
+
+.blink {
+  animation: blink 1.2s steps(2) infinite;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  animation-name: drift;
+  animation-timing-function: steps(240);
+  animation-iteration-count: infinite;
+}
+
+.drop {
+  position: absolute;
+  top: 0;
+  width: 4px;
+  background: var(--color-drop);
+  animation-name: fall;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  animation-name: fall;
+  animation-timing-function: steps(48);
+  animation-iteration-count: infinite;
+}
+
+.flakeDot {
+  background: var(--color-card);
+  animation: sway 2s steps(3) infinite alternate;
+}
+
+.city {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-320px);
+  }
+  to {
+    transform: translateX(1800px);
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-80px);
+  }
+  to {
+    transform: translateY(1100px);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}

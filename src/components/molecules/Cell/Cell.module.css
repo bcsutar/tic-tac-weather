@@ -1,0 +1,48 @@
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  /* 36px keeps big boards readable; the mark scales with the cell. */
+  min-width: 36px;
+  min-height: 36px;
+  padding: 16%;
+  border: 0;
+  background: var(--color-tile);
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.18),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+
+.cell:not(:disabled):hover {
+  transform: translateY(-3px);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+/* Same box as the real mark: the whole cell, padded, with the mark centred. */
+.ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cell:not(:disabled):hover .ghost,
+.cell:not(:disabled):focus-visible .ghost {
+  opacity: 0.3;
+}
+
+/* The mark fills most of the cell, so it stays readable at any board size. */
+.cell svg {
+  width: 70%;
+  height: 70%;
+}

@@ -1,0 +1,76 @@
+.plate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 80px;
+  padding: 12px 14px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow:
+    var(--pixel-notch),
+    8px 10px 0 rgba(0, 0, 0, 0.3);
+}
+
+.active {
+  background: var(--color-selected);
+}
+
+.tileX,
+.tileO {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  color: var(--color-card);
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.25),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.3);
+}
+
+.tileX svg,
+.tileO svg {
+  fill: var(--color-card);
+}
+
+.tileX {
+  background: var(--color-x);
+}
+
+.tileO {
+  background: var(--color-o);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-family: var(--font-pixel-title);
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats {
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.arrow {
+  color: var(--color-x);
+  animation: blink 0.8s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}

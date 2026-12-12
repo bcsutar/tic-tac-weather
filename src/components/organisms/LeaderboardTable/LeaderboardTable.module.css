@@ -1,0 +1,97 @@
+.wrapper {
+  overflow-x: auto;
+  padding: 6px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow:
+    var(--pixel-notch),
+    8px 10px 0 rgba(0, 0, 0, 0.3);
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 18px;
+}
+
+.caption {
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--color-muted);
+  caption-side: top;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  border-bottom: 3px solid var(--color-lavender-2);
+  text-align: left;
+}
+
+.table thead th {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rank {
+  font-family: var(--font-pixel-title);
+  font-size: 14px;
+}
+
+.isNew th,
+.isNew td {
+  background: var(--color-selected);
+}
+
+.new {
+  margin-left: var(--space-2);
+  padding: 2px 6px;
+  background: var(--color-ink);
+  color: var(--color-card);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.empty {
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.indexCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barTrack {
+  display: block;
+  width: 110px;
+  height: 12px;
+  flex: none;
+  background: var(--color-lavender-2);
+}
+
+.bar {
+  display: block;
+  height: 12px;
+  background: var(--color-ink);
+}
+
+.tag {
+  padding: 2px 8px;
+  background: var(--color-lavender);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}

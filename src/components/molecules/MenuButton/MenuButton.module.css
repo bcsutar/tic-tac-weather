@@ -1,0 +1,16 @@
+.button {
+  display: grid;
+  place-items: center;
+  min-width: 60px;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: inset 3px 0 0 var(--color-header);
+}
+
+.button:hover {
+  background: var(--color-header);
+}

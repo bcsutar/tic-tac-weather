@@ -1,0 +1,60 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  /* Above the page layers (the content and scanlines). */
+  z-index: 10;
+  background: rgba(11, 11, 30, 0.6);
+  transition: opacity 150ms steps(3);
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+/* Pops in: a stepped grow and fade, so it feels like the pixel style. */
+.popup {
+  position: fixed;
+  z-index: 11;
+  /* Centred by pinning all four edges and letting the margins split the free space.
+     This works in every browser and window size, unlike translate. */
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: var(--space-6);
+  background: var(--color-card);
+  color: var(--color-ink);
+  text-align: center;
+  box-shadow:
+    var(--pixel-notch),
+    8px 10px 0 rgba(0, 0, 0, 0.3);
+  transition:
+    opacity 160ms steps(4),
+    scale 160ms steps(4);
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.85;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-pixel-title);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-muted);
+}

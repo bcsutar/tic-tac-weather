@@ -1,0 +1,21 @@
+.group {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.option {
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-family: var(--font-pixel-title);
+  font-size: 10px;
+  box-shadow: var(--pixel-notch);
+  cursor: pointer;
+}
+
+.option[data-pressed] {
+  background: var(--color-ink);
+  color: var(--color-card);
+}

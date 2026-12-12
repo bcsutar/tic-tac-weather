@@ -1,4 +1,18 @@
-/* Global base styles only. Design tokens go in src/theme/tokens.css. */
+/* Global base styles only. Design tokens live in src/theme/tokens.css. */
+@import './theme/tokens.css';
+@import './theme/weather.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+}
+
+button,
+input {
+  font-family: inherit;
 }

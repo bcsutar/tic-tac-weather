@@ -1,0 +1,25 @@
+.frame {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px;
+  background: var(--color-ink);
+}
+
+.grid {
+  display: grid;
+  gap: 3px;
+}
+
+.cell,
+.line {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: var(--color-tile);
+}
+
+.line {
+  background: var(--color-line);
+}

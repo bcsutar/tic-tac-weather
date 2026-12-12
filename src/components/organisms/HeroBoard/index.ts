@@ -1,0 +1,1 @@
+export { HeroBoard } from './HeroBoard';

@@ -1,0 +1,38 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.piece {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 8px;
+  animation-name: fall;
+  animation-timing-function: steps(20);
+  animation-iteration-count: 3;
+}
+
+.x {
+  background: var(--color-x);
+}
+
+.o {
+  background: var(--color-o);
+}
+
+.gold {
+  background: var(--color-primary);
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}

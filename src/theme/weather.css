@@ -1,0 +1,56 @@
+/* Weather themes. The page sets data-weather on its root, and these variables restyle the app.
+   Colours are copied from the design prototype (docs/design/Main.dc.html, the W table). */
+
+[data-weather='sunny'] {
+  --sky: linear-gradient(
+    180deg,
+    #4fa8f0 0 20%,
+    #6bb8f4 20% 40%,
+    #8ccaf8 40% 60%,
+    #b4ddfa 60% 80%,
+    #ffe3a3 80%
+  );
+  --ink: #10233f;
+  --city: #3f76ae;
+  --acc: #c2410c;
+  --tile: #f7f5ff;
+}
+
+[data-weather='cloudy'] {
+  --sky: linear-gradient(180deg, #7f8ca3 0 25%, #909db2 25% 50%, #a3aec0 50% 75%, #b7c0ce 75%);
+  --ink: #141d2b;
+  --city: #56647a;
+  --acc: #3f5e99;
+  --tile: #f7f5ff;
+}
+
+[data-weather='rain'] {
+  --sky: linear-gradient(180deg, #141d3e 0 25%, #1c2850 25% 50%, #253362 50% 75%, #2e3f72 75%);
+  --ink: #f2f6ff;
+  --city: #0b1230;
+  --acc: #0e7fa8;
+  --tile: #f7f5ff;
+}
+
+[data-weather='snow'] {
+  --sky: linear-gradient(180deg, #9ec2e6 0 25%, #b5d3ef 25% 50%, #cce2f6 50% 75%, #e4f0fc 75%);
+  --ink: #12304f;
+  --city: #7493ba;
+  --acc: #2563eb;
+  --tile: #f7f5ff;
+}
+
+[data-weather='heat'] {
+  --sky: linear-gradient(
+    180deg,
+    #3a0a04 0 20%,
+    #5e1408 20% 40%,
+    #87240a 40% 60%,
+    #b23a0c 60% 80%,
+    #dc5e16 80%
+  );
+  --ink: #fff4e6;
+  --city: #1e0602;
+  --acc: #b91c1c;
+  --tile: #fff1e0;
+}
