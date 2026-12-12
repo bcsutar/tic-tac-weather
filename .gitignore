@@ -27,3 +27,6 @@ CLAUDE.md
 *.njsproj
 *.sln
 *.sw?
+
+# Browser-tool screenshots, not part of the project
+.openchamber/
