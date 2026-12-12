@@ -13,6 +13,7 @@ vi.mock('./services/rooms', () => ({
   playMove: vi.fn(() => Promise.resolve()),
   pingRoom: vi.fn(() => Promise.resolve()),
   claimTimeout: vi.fn(() => Promise.resolve()),
+  setBoard: vi.fn(() => Promise.resolve()),
   subscribeToRoom: vi.fn(() => () => undefined),
 }));
 

@@ -42,6 +42,13 @@ export default tseslint.config(
     },
   })),
   {
+    // Pages wire hooks to templates. Only hooks may call services.
+    files: ['src/pages/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: ['**/services/**'] }],
+    },
+  },
+  {
     files: ['src/core/**/*.ts'],
     rules: {
       'no-restricted-imports': [

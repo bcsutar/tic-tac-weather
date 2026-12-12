@@ -7,8 +7,8 @@ import { ScreenShell } from '../../components/templates/ScreenShell';
 import { useChrome } from '../../hooks/chrome';
 import { useSession } from '../../hooks/session';
 import { useSoundEffect } from '../../hooks/useSoundEffect';
+import { useRoom } from '../../hooks/useRoom';
 import { useWaitingRoom } from '../../hooks/useWaitingRoom';
-import { createRoom, fetchRoom, joinRoom } from '../../services/rooms';
 import styles from '../Pages.module.css';
 
 const CODE_PATTERN = /^[A-HJ-NP-Z2-9]{4}$/;
@@ -17,6 +17,7 @@ export function RoomPage() {
   const navigate = useNavigate();
   const chrome = useChrome();
   const { draft, updateDraft, startOnline } = useSession();
+  const roomActions = useRoom();
   const playSoundEffect = useSoundEffect();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -49,7 +50,7 @@ export function RoomPage() {
     setBusy(true);
     setError(null);
     try {
-      const created = await createRoom(name);
+      const created = await roomActions.createRoom(name);
       playSoundEffect('click');
       updateDraft({ room: { code: created.code, mark: created.mark } });
     } catch (cause) {
@@ -68,10 +69,8 @@ export function RoomPage() {
     setBusy(true);
     setError(null);
     try {
-      const joined = await joinRoom(cleaned, name);
-      // Now that we are in the room, the server lets us read it.
-      const details = await fetchRoom(joined.code);
-      if (details === null) throw new Error('The room could not be opened');
+      // The hook joins the room, then reads it back: the server only lets us read it once we are in.
+      const joined = await roomActions.joinRoom(cleaned, name);
       playSoundEffect('click');
       updateDraft({ room: { code: joined.code, mark: joined.mark } });
     } catch (cause) {

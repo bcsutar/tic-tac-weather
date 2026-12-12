@@ -8,8 +8,8 @@ import { BoardPreview } from '../../components/organisms/BoardPreview';
 import { ScreenShell } from '../../components/templates/ScreenShell';
 import { useChrome } from '../../hooks/chrome';
 import { useSession } from '../../hooks/session';
+import { useRoom } from '../../hooks/useRoom';
 import { useSoundEffect } from '../../hooks/useSoundEffect';
-import { setBoard } from '../../services/rooms';
 import { scoreBreakdown } from '../../core/score';
 import { MAX_SIZE, MIN_SIZE, MIN_WIN_LENGTH, maxWinLength } from '../../core/settings';
 import { TOO_BIG_MESSAGES } from './messages';
@@ -27,6 +27,7 @@ const PRESETS: [number, number][] = [
 export function BoardSetupPage() {
   const navigate = useNavigate();
   const chrome = useChrome();
+  const roomActions = useRoom();
   const { draft, updateDraft, startGame, startOnline } = useSession();
   const playSoundEffect = useSoundEffect();
   const [tooBigCount, setTooBigCount] = useState(0);
@@ -80,7 +81,7 @@ export function BoardSetupPage() {
     setCreating(true);
     setCreateError(null);
     try {
-      await setBoard(draft.room.code, rows, cols, winLength);
+      await roomActions.setBoard(draft.room.code, rows, cols, winLength);
       playSoundEffect('click');
       startOnline(draft.room, draft.settings, { X: draft.names.X.trim(), O: '' });
       navigate('/game');
