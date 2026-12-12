@@ -12,6 +12,11 @@ const above = (l) => layers.slice(layers.indexOf(l) + 1);
 export default tseslint.config(
   { ignores: ['dist', 'coverage'] },
   {
+    // Edge Functions run on Deno, which has its own global object.
+    files: ['supabase/functions/**/*.ts'],
+    languageOptions: { globals: { Deno: 'readonly' } },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     languageOptions: {
