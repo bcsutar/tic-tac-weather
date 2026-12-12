@@ -39,7 +39,13 @@ function GameView({ session }: { session: Session }) {
   const saveStatus = useSaveScore(session, state);
 
   const finished = isFinished(state);
-  const opponent = session.mode === 'computer' ? session.difficulty : 'human';
+  // Same-screen games pay the couch co-op factor, the same factor the server uses.
+  const opponent =
+    session.mode === 'computer'
+      ? session.difficulty
+      : session.mode === 'same-screen'
+        ? 'local'
+        : 'human';
   const breakdown = scoreGame(state, opponent);
   const computerWon = state.winner === 'O' && session.mode === 'computer';
 

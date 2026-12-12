@@ -6,7 +6,7 @@ import type { Session } from './session';
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
 
 /**
- * Saves a finished computer game once. Local games (same screen) are never saved.
+ * Saves a finished computer game or same-screen game once. Online games are saved by the room server.
  * The status is derived from the finished game, so starting a new round resets it.
  */
 export function useSaveScore(session: Session, state: GameState): SaveStatus {
@@ -33,6 +33,7 @@ export function useSaveScore(session: Session, state: GameState): SaveStatus {
       starter: state.starter,
       difficulty: session.mode === 'same-screen' ? 'local' : session.difficulty,
       playerName: session.names.X,
+      opponentName: session.names.O,
       moves,
     }).then(
       () => setOutcome({ moves, status: 'saved' }),

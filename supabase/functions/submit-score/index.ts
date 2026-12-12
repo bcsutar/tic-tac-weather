@@ -19,6 +19,7 @@ interface Payload {
   starter: Mark;
   difficulty: Opponent;
   playerName: string;
+  opponentName?: string;
   moves: Position[];
 }
 
@@ -52,6 +53,11 @@ function checkPayload(value: unknown): string | null {
   if (typeof p.playerName !== 'string' || p.playerName.trim() === '')
     return 'playerName is required';
   if (p.playerName.length > NAME_MAX) return 'playerName is too long';
+  if (p.difficulty === 'local') {
+    if (typeof p.opponentName !== 'string' || p.opponentName.trim() === '')
+      return 'opponentName is required for a same-screen game';
+    if (p.opponentName.length > NAME_MAX) return 'opponentName is too long';
+  }
   // A game cannot have more moves than the board has cells.
   if (!Array.isArray(p.moves) || p.moves.length > (p.rows as number) * (p.cols as number))
     return 'moves must be a list, with no more moves than the board has cells';
@@ -94,18 +100,23 @@ serveWithCors(async (req) => {
   if (!replay.ok) return json({ error: `Game is not valid: ${replay.reason}` }, 400);
 
   const winner = replay.state.winner;
-  const result = winner === 'X' ? 'win' : winner === 'O' ? 'loss' : 'draw';
+  const isLocal = payload.difficulty === 'local';
+  // On one screen, both players can win, and each win is saved under the winner's name.
+  // The losing side has no row of its own.
+  const result = winner === null ? 'draw' : winner === 'X' || isLocal ? 'win' : 'loss';
+  const name = isLocal && winner === 'O' ? payload.opponentName!.trim() : payload.playerName.trim();
 
   const admin = createClient(url, serviceKey);
   let score: number | null = null;
   if (result === 'win') {
-    const streak = (await previousWinStreak(admin, userId)) + 1;
-    score = scoreGame(replay.state, payload.difficulty, 'X', streak)?.total ?? null;
+    // A same-screen game shares one browser account, so its wins do not build a streak.
+    const streak = isLocal ? 1 : (await previousWinStreak(admin, userId)) + 1;
+    score = scoreGame(replay.state, payload.difficulty, winner ?? 'X', streak)?.total ?? null;
   }
 
   const { error: insertError } = await admin.from('games').insert({
     user_id: userId,
-    player_name: payload.playerName.trim(),
+    player_name: name,
     rows: payload.rows,
     cols: payload.cols,
     win_length: payload.winLength,

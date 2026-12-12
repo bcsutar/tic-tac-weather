@@ -12,6 +12,8 @@ export interface SubmitPayload {
   starter: Mark;
   difficulty: Exclude<Opponent, 'human'>;
   playerName: string;
+  /** The O player's name. Only used for same-screen games, where O can win. */
+  opponentName: string;
   moves: Position[];
 }
 
