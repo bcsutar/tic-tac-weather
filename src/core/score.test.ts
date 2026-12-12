@@ -24,8 +24,8 @@ describe('calculateScore', () => {
   });
 
   it('gives a bigger board a bigger score', () => {
-    // 4×4, win length 3, a 4-move win against hard: grid 1.33, speed 1.4, opponent 1 -> 187
-    expect(calculateScore({ ...base, rows: 4, cols: 4, winnerMoves: 4 })).toBe(187);
+    // 4×4, win length 3, a 4-move win against hard: grid 1.33, speed 1.4, hard 1.5 -> 280
+    expect(calculateScore({ ...base, rows: 4, cols: 4, winnerMoves: 4 })).toBe(280);
   });
 
   it('lowers the score for slow wins, but not below the floor', () => {
@@ -58,16 +58,21 @@ describe('grid cap', () => {
     // 20×20 would be sqrt(400/9) = 6.67 without the cap; with it, grid is 2.
     const b = scoreBreakdown({ ...base, rows: 20, cols: 20 });
     expect(b.grid).toBe(2);
-    expect(b.total).toBe(300); // 100 × 2 × 1.5 (quick win) × 1 (hard)
+    expect(b.total).toBe(450); // 100 × 2 × 1.5 (quick win) × 1.5 (hard, up to 20×20)
   });
 });
 
 describe('hard computer factor', () => {
-  it('pays ×1 for hard on 3×3', () => {
+  it('pays ×1 on 3×3, where hard cannot be beaten', () => {
     expect(scoreBreakdown(base).opponent).toBe(1);
   });
 
-  it('pays ×1 for hard on a bigger board too', () => {
-    expect(scoreBreakdown({ ...base, rows: 4, cols: 4 }).opponent).toBe(1);
+  it('pays ×1.5 from 4×4 up to 20×20, where hard searches', () => {
+    expect(scoreBreakdown({ ...base, rows: 4, cols: 4 }).opponent).toBe(1.5);
+    expect(scoreBreakdown({ ...base, rows: 20, cols: 20 }).opponent).toBe(1.5);
+  });
+
+  it('pays ×1 above 20×20, where hard plays like medium', () => {
+    expect(scoreBreakdown({ ...base, rows: 21, cols: 21 }).opponent).toBe(1);
   });
 });

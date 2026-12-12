@@ -26,8 +26,8 @@ const LEVELS: { value: Difficulty; label: string; multiplier: string; text: stri
   {
     value: 'hard',
     label: 'Hard',
-    multiplier: '1.0',
-    text: 'Unbeatable on 3×3: the best you can get is a draw. On bigger boards it plays like medium.',
+    multiplier: '1.0 to 1.5',
+    text: 'Unbeatable on 3×3: the best you can get is a draw. From 4×4 to 20×20 it looks ahead and pays ×1.5. Bigger than 20×20 it plays like medium.',
   },
 ];
 

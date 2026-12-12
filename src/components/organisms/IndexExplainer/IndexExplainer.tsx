@@ -7,7 +7,7 @@ const FACTORS: [string, string][] = [
   ['Line', 'marks to win'],
   ['Speed', 'fewer moves'],
   ['Streak', 'wins in a row'],
-  ['Opponent', 'couch co-op ×1, easy ×0.6, medium and hard ×1'],
+  ['Opponent', 'couch co-op ×1, easy ×0.6, medium ×1, hard ×1 to ×1.5 by board'],
 ];
 
 export function IndexExplainer() {

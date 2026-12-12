@@ -10,7 +10,7 @@ Tic-Tac-Toe for the Bankai developer challenge. The look of the app follows the 
 - **Win length:** 3 in a row by default. Longer lines (up to 6, and never longer than the board) are an option. Wins count in all four directions.
 - **Modes:**
   - **Couch co-op:** two players on one device.
-  - **Versus CPU:** easy, medium or hard. Hard is unbeatable on 3×3, so the best you can get there is a draw. On bigger boards it plays like medium.
+  - **Versus CPU:** easy, medium or hard. Hard is unbeatable on 3×3, so the best you can get there is a draw. From 4×4 to 20×20 it looks two moves ahead, and above 20×20 it plays like medium.
 - **Restart** after every game, and the board always shows whose turn it is.
 - **Top 10:** the best winning scores of all saved games, in Supabase.
 - **Weather:** Eindhoven's current condition (sunny, cloudy, rain, snow or heat) sets the scene. Above 30°C it's always heat. A switch turns live weather on or off; when it's off, a button cycles through the conditions by hand.
@@ -19,13 +19,13 @@ Tic-Tac-Toe for the Bankai developer challenge. The look of the app follows the 
 
 A win scores `100 × grid × line × speed × streak × opponent`, rounded:
 
-| Factor   | Value                                                                |
-| -------- | -------------------------------------------------------------------- |
-| Grid     | `√(rows × cols ÷ 9)`, capped at ×2                                   |
-| Line     | win length ÷ 3                                                       |
-| Speed    | 1.5 for the quickest win, minus 0.1 per extra move, never below 0.7  |
-| Streak   | +0.25 per consecutive win, capped at ×2. Same-screen games always ×1 |
-| Opponent | couch co-op ×1; easy ×0.6; medium ×1; hard ×1                        |
+| Factor   | Value                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------- |
+| Grid     | `√(rows × cols ÷ 9)`, capped at ×2                                                           |
+| Line     | win length ÷ 3                                                                               |
+| Speed    | 1.5 for the quickest win, minus 0.1 per extra move, never below 0.7                          |
+| Streak   | +0.25 per consecutive win, capped at ×2. Same-screen games always ×1                         |
+| Opponent | couch co-op ×1; easy ×0.6; medium ×1; hard ×1.5 from 4×4 to 20×20, ×1 on 3×3 and above 20×20 |
 
 Example: a 4-move win on a 4×4 board against the medium CPU is 100 × 1.33 (grid) × 1 (line) × 1.4 (speed) × 1 × 1 = **187**. A win by the CPU never scores. Weather is not part of the score.
 
