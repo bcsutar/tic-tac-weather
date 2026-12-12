@@ -1,0 +1,85 @@
+// weather: the current weather in Eindhoven. One shared result for everyone, refreshed at most
+// every 30 minutes, so the free weatherstack quota is protected. The API key stays on the server.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { serveWithCors, json } from '../_shared/online.ts';
+import { mapWeather } from '../_shared/weather-map.ts';
+
+const CACHE_MS = 30 * 60_000;
+/** Off for now: no calls to weatherstack, so the free quota is not used. Turn on when wanted. */
+const LIVE_WEATHER = true;
+
+interface CacheRow {
+  condition: string;
+  temperature_c: number;
+  fetched_at: string;
+}
+
+async function fetchLive(key: string): Promise<{ condition: string; temperatureC: number }> {
+  const res = await fetch(
+    `https://api.weatherstack.com/current?access_key=${key}&query=Eindhoven&units=m`,
+  );
+  if (!res.ok) throw new Error(`weatherstack answered ${res.status}`);
+  const raw = (await res.json()) as {
+    success?: boolean;
+    error?: { info?: string };
+    current?: { temperature?: number; weather_code?: number; weather_descriptions?: string[] };
+  };
+  if (raw.success === false || !raw.current)
+    throw new Error(raw.error?.info ?? 'no current weather');
+  const { temperature, weather_code, weather_descriptions } = raw.current;
+  if (typeof temperature !== 'number') throw new Error('temperature missing from the response');
+  return {
+    condition: mapWeather(weather_code ?? null, weather_descriptions ?? [], temperature),
+    temperatureC: temperature,
+  };
+}
+
+serveWithCors(async () => {
+  if (!LIVE_WEATHER) {
+    return json({ condition: 'cloudy', temperatureC: null, fetchedAt: null, source: 'off' });
+  }
+  const url = Deno.env.get('SUPABASE_URL')!;
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+  const apiKey = Deno.env.get('WEATHERSTACK_KEY');
+  const admin = createClient(url, serviceKey);
+
+  const { data } = await admin
+    .from('weather_cache')
+    .select('condition, temperature_c, fetched_at')
+    .eq('id', 1)
+    .maybeSingle();
+  const cached = (data as CacheRow | null) ?? null;
+
+  if (cached && Date.now() - new Date(cached.fetched_at).getTime() < CACHE_MS) {
+    return json({
+      condition: cached.condition,
+      temperatureC: Number(cached.temperature_c),
+      fetchedAt: cached.fetched_at,
+      source: 'cache',
+    });
+  }
+
+  try {
+    if (!apiKey) throw new Error('WEATHERSTACK_KEY is not set');
+    const live = await fetchLive(apiKey);
+    const fetchedAt = new Date().toISOString();
+    await admin.from('weather_cache').upsert({
+      id: 1,
+      condition: live.condition,
+      temperature_c: live.temperatureC,
+      fetched_at: fetchedAt,
+    });
+    return json({ ...live, fetchedAt, source: 'live' });
+  } catch {
+    // The API is down, or the quota is used up: show the last result, or cloudy if there is none.
+    if (cached) {
+      return json({
+        condition: cached.condition,
+        temperatureC: Number(cached.temperature_c),
+        fetchedAt: cached.fetched_at,
+        source: 'stale',
+      });
+    }
+    return json({ condition: 'cloudy', temperatureC: null, fetchedAt: null, source: 'fallback' });
+  }
+});
