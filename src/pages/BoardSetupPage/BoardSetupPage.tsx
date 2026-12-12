@@ -9,6 +9,7 @@ import { ScreenShell } from '../../components/templates/ScreenShell';
 import { useChrome } from '../../hooks/chrome';
 import { useSession } from '../../hooks/session';
 import { useSoundEffect } from '../../hooks/useSoundEffect';
+import { SEARCH_MAX_SIZE } from '../../core/computer';
 import { scoreBreakdown } from '../../core/score';
 import { MAX_SIZE, MIN_SIZE, MIN_WIN_LENGTH, maxWinLength } from '../../core/settings';
 import { TOO_BIG_MESSAGES } from './messages';
@@ -70,6 +71,12 @@ export function BoardSetupPage() {
       },
     });
   };
+
+  // Hard only searches up to SEARCH_MAX_SIZE; on a bigger board it plays like medium and pays ×1.
+  const hardLikeMedium =
+    draft.mode === 'computer' &&
+    draft.difficulty === 'hard' &&
+    Math.max(rows, cols) > SEARCH_MAX_SIZE;
 
   const tooBigMessage =
     tooBigCount > 0 ? TOO_BIG_MESSAGES[Math.min(tooBigCount, TOO_BIG_MESSAGES.length) - 1] : null;
@@ -139,6 +146,12 @@ export function BoardSetupPage() {
             <ValueChip label="Line" text={`×${preview.line.toFixed(2)}`} />
             <ValueChip label="Opponent" text={`×${preview.opponent.toFixed(2)}`} />
           </div>
+          {hardLikeMedium && (
+            <p className={styles.bigNotice} role="status">
+              Hard plays like medium on a board bigger than {SEARCH_MAX_SIZE}×{SEARCH_MAX_SIZE}, and
+              pays ×1 there.
+            </p>
+          )}
           <p className={styles.message}>Speed and streak bonuses come on top.</p>
         </div>
       </div>
