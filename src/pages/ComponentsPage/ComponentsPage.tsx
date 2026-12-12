@@ -23,6 +23,7 @@ import { WEATHER_INFO } from '../../theme/weather';
 import { useChrome } from '../../hooks/chrome';
 import type { ReactNode } from 'react';
 import { Badge } from '../../components/atoms/Badge';
+import { Spinner } from '../../components/atoms/Spinner';
 import { Button } from '../../components/atoms/Button';
 import { Mark } from '../../components/atoms/Mark';
 import { Stepper } from '../../components/atoms/Stepper';
@@ -186,6 +187,13 @@ const ENTRIES: Entry[] = [
     base: 'Custom',
     props: 'children: ReactNode',
     example: <Badge>Sunny</Badge>,
+  },
+  {
+    name: 'Spinner',
+    level: 'Atom',
+    base: 'Custom',
+    props: 'label: string (announced to screen readers)',
+    example: <Spinner label="Loading the Top 10…" />,
   },
   {
     name: 'Stepper',

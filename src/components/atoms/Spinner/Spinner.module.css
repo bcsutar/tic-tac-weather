@@ -1,0 +1,45 @@
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-pixel-text);
+  font-size: 18px;
+  color: var(--color-muted);
+}
+
+.blocks {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.blocks span {
+  width: 10px;
+  height: 10px;
+  background: var(--color-ink);
+  opacity: 0.2;
+  animation: step 900ms steps(1) infinite;
+}
+
+.blocks span:nth-child(2) {
+  animation-delay: 300ms;
+}
+
+.blocks span:nth-child(3) {
+  animation-delay: 600ms;
+}
+
+@keyframes step {
+  0% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blocks span {
+    animation: none;
+    opacity: 1;
+  }
+}

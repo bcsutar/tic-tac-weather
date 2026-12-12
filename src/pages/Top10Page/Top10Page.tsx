@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router';
 import { Button } from '../../components/atoms/Button';
 import { Badge } from '../../components/atoms/Badge';
+import { Spinner } from '../../components/atoms/Spinner';
 import { Podium } from '../../components/organisms/Podium';
 import { LeaderboardTable } from '../../components/organisms/LeaderboardTable';
 import { IndexExplainer } from '../../components/organisms/IndexExplainer';
@@ -36,7 +37,11 @@ export function Top10Page() {
           </div>
         </div>
 
-        {loading && <p className={styles.message}>Loading the Top 10…</p>}
+        {loading && (
+          <div className={styles.notice}>
+            <Spinner label="Loading the Top 10…" />
+          </div>
+        )}
         {!loading && error && (
           <div className={styles.notice}>
             <Badge>Could not load</Badge>
@@ -50,8 +55,12 @@ export function Top10Page() {
           </div>
         )}
 
-        <Podium entries={top} />
-        <LeaderboardTable entries={rest} firstRank={4} bestScore={bestScore} />
+        {!loading && (
+          <>
+            <Podium entries={top} />
+            <LeaderboardTable entries={rest} firstRank={4} bestScore={bestScore} />
+          </>
+        )}
         <IndexExplainer />
       </div>
     </ScreenShell>

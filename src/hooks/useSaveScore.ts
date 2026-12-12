@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GameState } from '../core/game';
 import { submitScore } from '../services/scores';
 import type { Session } from './session';
@@ -17,9 +17,14 @@ export function useSaveScore(session: Session, state: GameState): SaveStatus {
     null,
   );
 
+  // The move list this hook has already sent. Strict Mode runs effects twice in development,
+  // so the ref stops one finished game from being sent twice.
+  const sentMoves = useRef<GameState['moves'] | null>(null);
+
   useEffect(() => {
     if (!applies) return;
-    let cancelled = false;
+    if (sentMoves.current === state.moves) return;
+    sentMoves.current = state.moves;
     const moves = state.moves;
     submitScore({
       rows: session.settings.rows,
@@ -30,16 +35,9 @@ export function useSaveScore(session: Session, state: GameState): SaveStatus {
       playerName: session.names.X,
       moves,
     }).then(
-      () => {
-        if (!cancelled) setOutcome({ moves, status: 'saved' });
-      },
-      () => {
-        if (!cancelled) setOutcome({ moves, status: 'failed' });
-      },
+      () => setOutcome({ moves, status: 'saved' }),
+      () => setOutcome({ moves, status: 'failed' }),
     );
-    return () => {
-      cancelled = true;
-    };
     // Runs once per finished game: the move list does not change after the game ends.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [applies, state.moves]);
