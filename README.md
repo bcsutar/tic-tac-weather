@@ -1,9 +1,10 @@
-# Tik-Tak-Now
+# Tic-Tac-Now
 
 Tic-Tac-Toe for the Bankai developer challenge with a very creative name.
 The look of the app follows the live weather in Eindhoven.
 
 **Live**: https://bcsutar.github.io/tic-tac-weather/
+**Components**: https://bcsutar.github.io/tic-tac-weather/components
 
 # Interlude
 
@@ -79,6 +80,8 @@ I think of `playMove` as the referee. It checks if the game is still running and
 
 My first thought was that scanning the whole board after every move is a waste. A new line can only go through the cell that was just played. So I only look from there. In each of the four directions I count the same marks forward and backward, and if 1 + forward + backward reaches the win length it's a win. This works for any board size and any win length. To be sure it's right there is a test that compares it with a slow brute-force check on hundreds of random games.
 
+The brief says the board can grow to any size imaginable. I allow anything up to 30×30, because past that the cells get too small to tap and the page gets slow to draw. The limit is one number in `src/core/settings.ts`, so it's easy to change.
+
 ## The computer
 
 I wanted three levels that actually feel different.
@@ -108,9 +111,17 @@ The free weatherstack plan only gives 100 calls a month, so letting every browse
 
 In the app the weather is just one attribute on the page, like `data-weather="rain"`. Every weather type changes a few CSS variables (the sky, the colours, the tiles) and the whole app restyles itself.
 
-## Tests
+## Tests and CI
 
-There are 94 tests. Most of them are on the rules in `src/core`, because that is where a bug would hurt the most. There are also component tests for the main pieces and two full flows that play a game from the start screen to the result. CI runs the lint, the format check, the tests and the build on every push.
+There are 94 tests in 15 files, and I spread them on purpose. Most of them are on the rules in `src/core`, because that is where a bug would hurt the most and where tests are cheapest to write. I didn't just test the cases I could think of. The win check is compared with a slow brute-force version on hundreds of random games, and the hard computer has a test that plays every game a human could try against it on 3×3, so "it never loses" is proven and not just a feeling. For bigger boards there's a 200-game benchmark against medium and a speed test on a busy 20×20 board.
+
+Then there are component tests for the main pieces like the cell, the stepper, the difficulty switch and the result popup. They find things the way a user would, by their label, for example the button called "row 1, column 1, empty". So if an accessibility label breaks, a test breaks too.
+
+On top of that two full flows play a game from the start screen to the result, one on the couch and one against the computer. The scores service is mocked there, so the tests don't need the network and give the same result every time.
+
+CI runs on every push and pull request: ESLint (including the layer rules) with a TypeScript check, the Prettier format check, all the tests and the build. If any of them fails the commit gets a red cross. A second workflow builds the app and deploys it to GitHub Pages on every push to master.
+
+What's not covered yet, honestly: the Edge Functions have no automated tests, there's no end-to-end test in a real browser, and I deploy the functions by hand with the Supabase CLI. The deploy also doesn't wait for the tests to pass, it runs next to them. With more time I'd add Playwright for the main flow, Deno tests for the functions, and make the deploy depend on CI being green.
 
 # Scaling to 100,000 players at once
 
@@ -131,3 +142,32 @@ This is what I would do, in this order:
 - **Monitoring and alerts**, so we know it's breaking before the players tell us.
 
 One more thing: this is also why I'm glad I removed online play. With it, every match would need a live connection between two players. At 100,000 players that's 50,000 open connections, and that would be the real bottleneck instead of the score writes.
+
+---
+
+# Run it yourself
+
+Requirements: Node 22 and pnpm 10.
+
+```bash
+pnpm install
+cp .env.example .env.local   # then fill in your Supabase URL and publishable key
+pnpm dev
+```
+
+Without the Supabase values the app still runs, but the Leaderboard shows "not connected".
+
+- `pnpm dev`: run the app
+- `pnpm test`: run the tests
+- `pnpm lint`: ESLint, including the layer rules, and a type-check
+- `pnpm format:check`: Prettier check
+- `pnpm build`: type-check and production build
+
+**Backend (Supabase):**
+
+1. Create a project, and enable anonymous sign-ins in the Auth settings.
+2. Apply the migrations: `supabase db push`.
+3. Store the weather key: `supabase secrets set WEATHERSTACK_KEY=...`.
+4. Deploy the functions: `supabase functions deploy submit-score weather`.
+
+The front end deploys to GitHub Pages on every push to `master`. It needs two repository variables, `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Both are public values, the browser needs them anyway.
