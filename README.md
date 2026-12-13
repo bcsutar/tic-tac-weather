@@ -113,7 +113,7 @@ In the app the weather is just one attribute on the page, like `data-weather="ra
 
 ## Tests and CI
 
-There are 94 tests in 15 files, and I spread them on purpose. Most of them are on the rules in `src/core`, because that is where a bug would hurt the most and where tests are cheapest to write. I didn't just test the cases I could think of. The win check is compared with a slow brute-force version on hundreds of random games, and the hard computer has a test that plays every game a human could try against it on 3×3, so "it never loses" is proven and not just a feeling. For bigger boards there's a 200-game benchmark against medium and a speed test on a busy 20×20 board.
+There are 97 tests in 16 files, and I spread them on purpose. Most of them are on the rules in `src/core`, because that is where a bug would hurt the most and where tests are cheapest to write. I didn't just test the cases I could think of. The win check is compared with a slow brute-force version on hundreds of random games, and the hard computer has a test that plays every game a human could try against it on 3×3, so "it never loses" is proven and not just a feeling. For bigger boards there's a 200-game benchmark against medium and a speed test on a busy 20×20 board.
 
 Then there are component tests for the main pieces like the cell, the stepper, the difficulty switch and the result popup. They find things the way a user would, by their label, for example the button called "row 1, column 1, empty". So if an accessibility label breaks, a test breaks too.
 
