@@ -23,7 +23,7 @@ export function Top10Page() {
       <div className={styles.pageWide}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.hero}>Top 10</h1>
+            <h1 className={styles.hero}>Leaderboard</h1>
             <p className={styles.lead}>
               Ranked by the weighted score index, so a quick win on a big board beats an easy one on
               3×3.
@@ -39,7 +39,7 @@ export function Top10Page() {
 
         {loading && (
           <div className={styles.notice}>
-            <Spinner label="Loading the Top 10…" />
+            <Spinner label="Loading the Leaderboard…" />
           </div>
         )}
         {!loading && error && (

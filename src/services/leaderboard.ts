@@ -1,4 +1,4 @@
-/* Reads the Top 10 from the public view `top_scores` (see supabase/migrations). */
+/* Reads the Leaderboard from the public view `top_scores` (see supabase/migrations). */
 import type { LeaderboardEntry } from '../core/leaderboard';
 import type { Opponent } from '../core/score';
 import { supabase } from './supabase';

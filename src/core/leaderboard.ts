@@ -17,7 +17,7 @@ const DIFFICULTY_NAME: Record<Exclude<Opponent, 'local'>, string> = {
   hard: 'Hard',
 };
 
-/** The tag shown on a Top 10 entry: who the game was against. */
+/** The tag shown on a Leaderboard entry: who the game was against. */
 export function opponentLabel(opponent: Opponent): string {
   if (opponent === 'local') return 'Couch co-op';
   return `CPU · ${DIFFICULTY_NAME[opponent]}`;

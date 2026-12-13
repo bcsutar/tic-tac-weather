@@ -57,11 +57,11 @@ function GameView({ session }: { session: Session }) {
   } else if (computerWon) {
     resultText = 'It saw that one coming. Try again, or pick an easier level.';
   } else if (saveStatus === 'saving') {
-    resultText = 'Saving to the Top 10…';
+    resultText = 'Saving to the Leaderboard…';
   } else if (saveStatus === 'saved') {
     resultText = breakdown
-      ? 'Scored with the weighted index. Saved to the Top 10.'
-      : 'Saved to the Top 10.';
+      ? 'Scored with the weighted index. Saved to the Leaderboard.'
+      : 'Saved to the Leaderboard.';
   } else {
     resultText = 'This game could not be saved. Check your connection.';
   }
@@ -136,7 +136,7 @@ function GameView({ session }: { session: Session }) {
           { label: 'Board', value: `${state.settings.rows}×${state.settings.cols}` },
           { label: 'To win', value: `${state.settings.winLength} in a row` },
           {
-            label: 'Top 10',
+            label: 'Leaderboard',
             value: session.mode === 'same-screen' ? 'No' : 'Yes',
           },
           { label: 'Weather', value: chrome.weather.label },

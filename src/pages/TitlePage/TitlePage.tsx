@@ -30,7 +30,7 @@ export function TitlePage() {
               <PixelIcon name="play" size={18} />
             </Button>
             <Button variant="secondary" onClick={() => navigate('/top10')}>
-              Top 10
+              Leaderboard
             </Button>
           </div>
           <p className={styles.press} aria-hidden="true">

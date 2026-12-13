@@ -32,7 +32,7 @@ describe('same-screen flow', () => {
 
     expect(await screen.findByRole('heading', { name: 'Ada wins!' })).toBeInTheDocument();
     expect(
-      await screen.findByText('Scored with the weighted index. Saved to the Top 10.'),
+      await screen.findByText('Scored with the weighted index. Saved to the Leaderboard.'),
     ).toBeInTheDocument();
   });
 });

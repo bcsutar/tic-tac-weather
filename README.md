@@ -1,4 +1,4 @@
-# Tic·Tac·Weather
+# Tic·Tac·Now
 
 Tic-Tac-Toe for the Bankai developer challenge. The look of the app follows the live weather in Eindhoven.
 
@@ -12,7 +12,7 @@ Tic-Tac-Toe for the Bankai developer challenge. The look of the app follows the 
   - **Couch co-op:** two players on one device.
   - **Versus CPU:** easy, medium or hard. Hard is unbeatable on 3×3, so the best you can get there is a draw. From 4×4 to 20×20 it looks two moves ahead, and above 20×20 it plays like medium.
 - **Restart** after every game, and the board always shows whose turn it is.
-- **Top 10:** the best winning scores of all saved games, in Supabase.
+- **Leaderboard:** the best winning scores of all saved games, in Supabase.
 - **Weather:** Eindhoven's current condition (sunny, cloudy, rain, snow or heat) sets the scene. Above 30°C it's always heat. A switch turns live weather on or off; when it's off, a button cycles through the conditions by hand.
 
 ## Scoring
@@ -41,7 +41,7 @@ cp .env.example .env.local   # then fill in your Supabase URL and publishable ke
 pnpm dev
 ```
 
-Without the Supabase values the app still runs, but the Top 10 shows "not connected".
+Without the Supabase values the app still runs, but the Leaderboard shows "not connected".
 
 ## Commands
 
@@ -57,7 +57,7 @@ CI runs lint, the format check, the tests and the build on every push.
 
 - React and TypeScript (strict) on Vite
 - Base UI (`@base-ui/react`) for dialogs, number fields, toggles and fields. The pixel look is our own CSS, with design tokens as CSS custom properties.
-- Supabase: Postgres for the games and the Top 10, Edge Functions for score checks and weather, and anonymous sign-in so a player has an account without an email.
+- Supabase: Postgres for the games and the Leaderboard, Edge Functions for score checks and weather, and anonymous sign-in so a player has an account without an email.
 - Vitest and Testing Library for tests
 
 ## Project layout
@@ -71,7 +71,7 @@ src/
   hooks/       The only place that talks to services.
   services/    Supabase client, weather, scores and sign-in.
 supabase/
-  migrations/  Database tables, the Top 10 view and row-level security.
+  migrations/  Database tables, the Leaderboard view and row-level security.
   functions/   submit-score (checks and saves a finished game) and weather (cached).
 ```
 
@@ -104,5 +104,5 @@ The API key is a Supabase secret and never reaches the browser. The function's `
 - **Same-screen games can be farmed.** Anyone can save a couch co-op win. They pay ×1, and their wins don't build a streak, to limit this.
 - **No bot protection** on anonymous sign-in.
 - **Board cells are 36px** on big boards, below the 44px touch target in the accessibility checklist, so that large boards still fit on screen.
-- **Not tested on real devices:** sound, and the phone layouts for the Top 10 and the result popup.
+- **Not tested on real devices:** sound, and the phone layouts for the Leaderboard and the result popup.
 - **Limit of 30:** boards above 30 in any direction are refused. This is a practical limit for drawing and playing; it is set in `src/core/settings.ts`.

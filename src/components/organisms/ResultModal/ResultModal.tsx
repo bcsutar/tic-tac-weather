@@ -66,7 +66,7 @@ export function ResultModal({
           </Button>
         )}
         <Button variant="secondary" onClick={onTop10}>
-          Top 10
+          Leaderboard
         </Button>
       </div>
     </Modal>

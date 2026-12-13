@@ -190,7 +190,7 @@ const ENTRIES: Entry[] = [
     example: (
       <>
         <Button>Play</Button>
-        <Button variant="secondary">Top 10</Button>
+        <Button variant="secondary">Leaderboard</Button>
       </>
     ),
   },
@@ -206,7 +206,7 @@ const ENTRIES: Entry[] = [
     level: 'Atom',
     base: 'Custom',
     props: 'label: string (announced to screen readers)',
-    example: <Spinner label="Loading the Top 10…" />,
+    example: <Spinner label="Loading the Leaderboard…" />,
   },
   {
     name: 'Stepper',

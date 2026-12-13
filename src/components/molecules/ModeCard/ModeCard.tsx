@@ -7,7 +7,7 @@ export interface ModeCardProps {
   title: string;
   description: string;
   tag: string;
-  /** Whether games in this mode go into the Top 10. */
+  /** Whether games in this mode go into the Leaderboard. */
   inTop10: boolean;
   icon: PixelIconName;
   tone: 'local' | 'cpu';

@@ -34,7 +34,7 @@ describe('ResultModal', () => {
   it('leaves out Rematch when no rematch is given', () => {
     render(<ResultModal {...base} />);
     expect(screen.queryByRole('button', { name: 'Rematch' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Top 10' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Leaderboard' })).toBeInTheDocument();
   });
 
   it('calls the matching action when a button is pressed', async () => {
@@ -43,7 +43,7 @@ describe('ResultModal', () => {
     render(<ResultModal {...base} onRematch={onRematch} onTop10={onTop10} />);
     await userEvent.click(screen.getByRole('button', { name: 'Rematch' }));
     expect(onRematch).toHaveBeenCalledTimes(1);
-    await userEvent.click(screen.getByRole('button', { name: 'Top 10' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Leaderboard' }));
     expect(onTop10).toHaveBeenCalledTimes(1);
   });
 });

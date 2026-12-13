@@ -40,7 +40,8 @@ function distanceFromCentre(board: Board, pos: Position): number {
 }
 
 /**
- * Simple heuristic for a cell with no immediate win or block: prefer cells next to marks,
+ * Fallback rule of thumb
+ * prefer cells next to marks,
  * then cells closer to the centre.
  */
 function bestByHeuristic(board: Board, cells: Position[]): Position {

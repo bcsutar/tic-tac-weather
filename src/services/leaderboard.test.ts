@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { toLeaderboardEntries } from './leaderboard';
 
 describe('toLeaderboardEntries', () => {
-  it('maps a database row to what the Top 10 shows', () => {
+  it('maps a database row to what the Leaderboard shows', () => {
     const [entry] = toLeaderboardEntries([
       {
         player_name: 'Ada',

@@ -39,7 +39,7 @@ export function SiteHeader({ weather, soundOn, onSoundChange }: SiteHeaderProps)
       <Link to="/" className={styles.logo}>
         <Mark mark="X" size={22} />
         <Mark mark="O" size={22} />
-        <span>Tic·Tac·Weather</span>
+        <span>Tic·Tac·Now</span>
       </Link>
       <div className={styles.segments}>
         <WeatherChip info={weather} />
