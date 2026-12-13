@@ -71,6 +71,7 @@ export async function previousWinStreak(admin: SupabaseClient, userId: string): 
     .from('games')
     .select('result')
     .eq('user_id', userId)
+    .neq('opponent', 'local')
     .order('created_at', { ascending: false })
     .limit(50);
   let streak = 0;
