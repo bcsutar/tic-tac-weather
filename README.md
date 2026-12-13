@@ -52,7 +52,7 @@ The brief also asked me to be creative and come up with an extra feature. My pla
 
 Yes, mostly.
 
-I'm proud of how it looks and feels. The weather really changes the whole scene, from rain on the skyline to the board melting in a heatwave, and the jokes made me laugh while testing, so hopefully they work for you too.
+I'm proud of how it looks and feels. The weather really changes the whole scene, from rain on the skyline to a sun throbbing over rising embers in a heatwave, and the jokes made me laugh while testing, so hopefully they work for you too.
 
 I'm proud of the CPU opponent. On 3×3 hard can't be beaten, and on bigger boards it looks two moves ahead. I didn't just trust that it works: I ran the numbers myself, and that's how I found a speed test that passed without testing anything.
 
