@@ -18,8 +18,8 @@
 
 .heatSun {
   position: absolute;
-  top: 10px;
-  right: 2%;
+  top: 64px;
+  left: 2%;
   animation: throb 2s steps(2) infinite alternate;
 }
 
@@ -34,7 +34,6 @@
 
 .heatFlame {
   position: absolute;
-  bottom: 110px;
   color: #ff7a1f;
   animation: flicker 0.8s steps(2) infinite alternate;
   transform-origin: bottom;
@@ -127,7 +126,7 @@
     opacity: 1;
   }
   to {
-    transform: translateY(-420px);
+    transform: translateY(-1000px);
     opacity: 0;
   }
 }

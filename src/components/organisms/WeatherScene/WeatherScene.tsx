@@ -32,18 +32,24 @@ const FLAKES = Array.from({ length: 30 }, (_, i) => ({
   delay: `${(-(i % 7) / 2).toFixed(1)}s`,
 }));
 
-const EMBERS = Array.from({ length: 18 }, (_, i) => ({
+const EMBERS = Array.from({ length: 40 }, (_, i) => ({
   left: `${(i * 41) % 100}%`,
-  size: `${3 + (i % 3)}px`,
-  duration: `${3 + ((i * 5) % 5)}s`,
-  delay: `${(-(i % 6) / 2).toFixed(1)}s`,
+  size: 8 + (i % 3) * 2,
+  color: i % 4 === 0 ? '#FFE27A' : '#FFB347',
+  duration: `${4 + ((i * 5) % 6)}s`,
+  delay: `${(-(i % 10) * 0.7).toFixed(1)}s`,
 }));
 
-const HEAT_FLAMES = Array.from({ length: 9 }, (_, i) => ({
-  left: `${(i * 13 + 4) % 96}%`,
-  size: 18 + (i % 3) * 6,
-  duration: `${(0.6 + (i % 4) * 0.2).toFixed(1)}s`,
-}));
+/* Flames sit in the empty gutters beside the game column, alternating left and right. */
+const HEAT_FLAMES = Array.from({ length: 12 }, (_, i) => {
+  const edge = `${Math.floor(i / 2) * 2}%`;
+  return {
+    position: i % 2 === 0 ? { left: edge } : { right: edge },
+    size: 40 + (i % 3) * 12,
+    bottom: `${(i * 23) % 40}px`,
+    duration: `${(0.6 + (i % 4) * 0.2).toFixed(1)}s`,
+  };
+});
 
 const CLOUDS = [0, 1, 2, 3].map((i) => ({
   top: `${40 + i * 62}px`,
@@ -68,7 +74,7 @@ export function WeatherScene({ weatherKey }: WeatherSceneProps) {
         </svg>
       )}
       {heat && (
-        <svg viewBox="0 0 20 20" width="320" height="320" className={styles.heatSun}>
+        <svg viewBox="0 0 20 20" width="180" height="180" className={styles.heatSun}>
           <path d={SUN_RAYS} fill="#E8430F" />
           <path d={SUN_BODY} fill="#FF7A1F" />
         </svg>
@@ -122,8 +128,9 @@ export function WeatherScene({ weatherKey }: WeatherSceneProps) {
             className={styles.ember}
             style={{
               left: ember.left,
-              width: ember.size,
-              height: ember.size,
+              width: `${ember.size}px`,
+              height: `${ember.size}px`,
+              background: ember.color,
               animationDuration: ember.duration,
               animationDelay: ember.delay,
             }}
@@ -142,7 +149,7 @@ export function WeatherScene({ weatherKey }: WeatherSceneProps) {
           <div
             key={index}
             className={styles.heatFlame}
-            style={{ left: flame.left, animationDuration: flame.duration }}
+            style={{ ...flame.position, bottom: flame.bottom, animationDuration: flame.duration }}
           >
             <PixelIcon name="flame" size={flame.size} />
           </div>
