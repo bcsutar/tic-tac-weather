@@ -155,6 +155,7 @@ describe('chooseHard on bigger boards', () => {
       if (winner === hardMark) hardWins += 1;
       else if (winner !== null) mediumWins += 1;
     }
+    console.log('hard', hardWins, 'medium', mediumWins);
     expect(hardWins).toBeGreaterThan(mediumWins);
   });
 
@@ -177,15 +178,26 @@ describe('chooseHard on bigger boards', () => {
     }
   });
 
-  it('takes one move on a 20×20 board in under 200 ms', () => {
-    const rows = Array.from({ length: 20 }, () => '.'.repeat(20));
-    rows[9] = '.'.repeat(8) + 'XOX' + '.'.repeat(9);
-    rows[10] = '.'.repeat(8) + 'OXO' + '.'.repeat(9);
-    rows[11] = '.'.repeat(10) + 'X' + '.'.repeat(9);
-    const board = parseBoard(rows);
+  it('searches one move on a busy 20×20 board in under 500 ms', () => {
+    // 40 marks spread at random (seeded, so the same board every run). Win length 6 means no
+    // line is close to finished, so there is no instant win or block: the two-move search runs.
+    const random = seededRandom(40);
+    const board: Board = Array.from({ length: 20 }, () => Array(20).fill(null));
+    let placed = 0;
+    while (placed < 40) {
+      const row = Math.floor(random() * 20);
+      const col = Math.floor(random() * 20);
+      if (board[row][col] === null) {
+        board[row][col] = placed % 2 === 0 ? 'X' : 'O';
+        placed += 1;
+      }
+    }
     const start = performance.now();
-    chooseHard(board, 'O', 3);
-    expect(performance.now() - start).toBeLessThan(200);
+    chooseHard(board, 'X', 6);
+    const ms = performance.now() - start;
+    console.log('20x20 search ms', ms);
+    // The game waits 600 ms before the computer moves anyway, so 500 ms is the real budget.
+    expect(ms).toBeLessThan(500);
   });
 
   it('takes one move on a 30×30 board in under 200 ms', () => {
