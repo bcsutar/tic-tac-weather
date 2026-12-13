@@ -98,7 +98,6 @@ The brief doesn't say what a score is so I had to come up with something. I want
 
 A bigger board, a longer line, a faster win, a streak and a harder opponent all pay more. The best possible score is 1,800. The weather is not in the formula. In an earlier version bad weather gave extra points, but then I realised you can't control the weather. That made the ranking unfair so I took it out.
 
-
 ## Why you can't cheat the Leaderboard
 
 The browser never sends a score, it sends the moves. The `submit-score` Edge Function replays the whole game with the same rules from `src/core`. It refuses anything illegal and works out the winner and the score by itself. On top of that the games table has row-level security with no access from the browser at all. The browser can only read the Leaderboard. The key that can write lives only on the server.
