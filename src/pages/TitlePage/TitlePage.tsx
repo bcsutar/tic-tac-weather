@@ -23,7 +23,7 @@ export function TitlePage() {
             <br />
             Now
           </h1>
-          <p className={styles.lead}>Uder the live sky of Eindhoven.</p>
+          <p className={styles.lead}>Under the live sky of Eindhoven.</p>
           <div className={styles.row}>
             <Button onClick={() => navigate('/mode')}>
               Play
