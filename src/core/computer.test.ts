@@ -155,7 +155,6 @@ describe('chooseHard on bigger boards', () => {
       if (winner === hardMark) hardWins += 1;
       else if (winner !== null) mediumWins += 1;
     }
-    console.log('hard', hardWins, 'medium', mediumWins);
     expect(hardWins).toBeGreaterThan(mediumWins);
   });
 
@@ -195,7 +194,6 @@ describe('chooseHard on bigger boards', () => {
     const start = performance.now();
     chooseHard(board, 'X', 6);
     const ms = performance.now() - start;
-    console.log('20x20 search ms', ms);
     // The game waits 600 ms before the computer moves anyway, so 500 ms is the real budget.
     expect(ms).toBeLessThan(500);
   });
