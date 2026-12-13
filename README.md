@@ -1,29 +1,31 @@
-# Tik-Tak-Now 
-Tic-Tac-Toe for the Bankai developer challenge with a very creative name. 
+# Tik-Tak-Now
+
+Tic-Tac-Toe for the Bankai developer challenge with a very creative name.
 The look of the app follows the live weather in Eindhoven.
 
 **Live**: https://bcsutar.github.io/tic-tac-weather/
 
 # Interlude
 
-## How I made the project 
-I'll be honest from the start: I used Claude Code, and it wrote the most of the code . 
+## How I made the project
+
+I'll be honest from the start: I used Claude Code, and it wrote the most of the code .
 It has been part of my workflow for quite a long time now, I saw no reason to deliver something less entertaining but handwritten, rather than something I found fun that could be proud of.
-In the followings I will tell how I used Claude to build this project. 
+In the followings I will tell how I used Claude to build this project.
 
-First I picked the tools. React was given, I added Typescript and Vite. I skipped Next.js ( something I have been working with during my previous projects ). I could justify it since the game doesn't need server redenring 
+First I picked the tools. React was given, I added Typescript and Vite. I skipped Next.js ( something I have been working with during my previous projects ). I could justify it since the game doesn't need server redenring
 or SEO. For the component I looked at a few libraries, but non of them was quite as entertaining what I whised them to be. Eventually I went with Base UI because it is headless. It already handles accessibility and keyboard behaviour properly, so I could focus on the look
-and let me build the component over it. 
+and let me build the component over it.
 
-Then I designed it. On Claude's designer webapp I have made a clickable prototype. With a dedicated screen for the components I changes them and iterated on them until I was satistified with it. 
-I wanted the weather to have a whole theme, and I found the pixelated design was matching taht the best, everything else felt uncanny and flash game like. 
-Also I wanted to include a few corny jokes into the UX, and this theme felt like the most welcoming for them. 
+Then I designed it. On Claude's designer webapp I have made a clickable prototype. With a dedicated screen for the components I changes them and iterated on them until I was satistified with it.
+I wanted the weather to have a whole theme, and I found the pixelated design was matching taht the best, everything else felt uncanny and flash game like.
+Also I wanted to include a few corny jokes into the UX, and this theme felt like the most welcoming for them.
 
 Before the agent wrote anything, I gave it the rules and the logic I wanted. It built the code, but these decisions were mine:
 
 - strict TypeScript
 - Atomic Design, with the layers checked by ESLint
-- all game rules in plain TypeScript, with tests in the core folder 
+- all game rules in plain TypeScript, with tests in the core folder
 - no secrets in the browser
 - the win check only looks from the last move, in four directions, instead of scanning the whole board
 - three difficulty levels and what each one does, and later making hard properly strong on bigger boards, capped at 20×20 so it stays fast
@@ -37,11 +39,11 @@ Before the agent wrote anything, I gave it the rules and the logic I wanted. It 
 Whenever the agent suggested something different, it had to ask me first.
 
 Then I went step by step, I tried every part in the browser, read the code, and asked for changes when soemthing was off.
-After that session we reached the initial commit. 
+After that session we reached the initial commit.
 
-For the backend I choose Supabase instead of Firebase for example, or running my own Node server. Building my own in such a timeframe felt reckless and I prefered Postgres compared to the Firebase's no sql solution. 
+For the backend I choose Supabase instead of Firebase for example, or running my own Node server. Building my own in such a timeframe felt reckless and I prefered Postgres compared to the Firebase's no sql solution.
 
-## Things I tried and dropped. 
+## Things I tried and dropped.
 
 The brief also asked me to be creative and come up with an extra feature. My plan was the CPU opponent, since it shows algorithms and you can demo it on your own. Of course I wanted to make an impact, so I also built online play. While reading and understanding the code I realised it was out of scope, and it added so many extra layers of complexity that I wasn't comfortable standing behind it after only working on the project for so long. So I removed it again and focused on making the CPU opponent properly strong
 
@@ -96,6 +98,7 @@ The brief doesn't say what a score is so I had to come up with something. I want
 
 A bigger board, a longer line, a faster win, a streak and a harder opponent all pay more. The best possible score is 1,800. The weather is not in the formula. In an earlier version bad weather gave extra points, but then I realised you can't control the weather. That made the ranking unfair so I took it out.
 
+
 ## Why you can't cheat the Leaderboard
 
 The browser never sends a score, it sends the moves. The `submit-score` Edge Function replays the whole game with the same rules from `src/core`. It refuses anything illegal and works out the winner and the score by itself. On top of that the games table has row-level security with no access from the browser at all. The browser can only read the Leaderboard. The key that can write lives only on the server.
@@ -109,3 +112,23 @@ In the app the weather is just one attribute on the page, like `data-weather="ra
 ## Tests
 
 There are 94 tests. Most of them are on the rules in `src/core`, because that is where a bug would hurt the most. There are also component tests for the main pieces and two full flows that play a game from the start screen to the result. CI runs the lint, the format check, the tests and the build on every push.
+
+# Scaling to 100,000 players at once
+
+I started by asking what actually happens on the server when people play. The answer is surprisingly little. The whole game runs in the browser, so placing marks and checking for a win costs the server nothing. The site itself is just static files on GitHub Pages, served from a CDN, so that part scales on its own. The weather is also fine already: one cached result is shared by everyone, so it's about 3 API calls a day whether ten people play or a hundred thousand.
+
+So the server only works at three moments: when a new player signs in, when a game ends and the score is saved, and when someone opens the Leaderboard.
+
+To get a feeling for the numbers: if 100,000 people play and their games are spread out, with each game taking about a minute, that's around 1,700 saved games every second. But that's the average. If they all start at the same moment, for example after a big announcement, a lot of games finish at almost the same time too. That could be tens of thousands of saves within a few seconds, and every save means the server replays the game and writes a row. On top of that everyone keeps checking the Leaderboard. So I'd plan for the peak, not the average. That is where it would break first, not in the game itself.
+
+This is what I would do, in this order:
+
+- **Load-test first.** Simulate the traffic both a steady load and a sudden spike, and see where it really breaks. I'd rather measure than guess, same as with the computer.
+- **A queue for the writes.** This is what handles the peak. The server accepts a finished game right away and puts it in line, and the database saves them at a pace it can handle. Your score might show up in the Leaderboard a few seconds later, but nothing gets lost.
+- **Cache the Leaderboard.** Everybody sees the same Top 10, so there's no reason to ask the database for every single visitor. Caching it for a few seconds removes most of the reads and nobody would notice the delay.
+- **A bigger Supabase plan with connection pooling.** Thousands of functions each opening their own database connection would run out fast. A pooler lets them share.
+- **Rate limits on saving scores**, so one script can't flood the database with fake games. Even fake games have to pass the replay, but they still cost work.
+- **A captcha on the anonymous sign-in.** Right now every new visitor gets an account, which is easy to abuse at this scale.
+- **Monitoring and alerts**, so we know it's breaking before the players tell us.
+
+One more thing: this is also why I'm glad I removed online play. With it, every match would need a live connection between two players. At 100,000 players that's 50,000 open connections, and that would be the real bottleneck instead of the score writes.
