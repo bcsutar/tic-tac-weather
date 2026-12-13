@@ -14,7 +14,7 @@ I'll be honest from the start: I used Claude Code, and it wrote the most of the 
 It has been part of my workflow for quite a long time now, I saw no reason to deliver something less entertaining but handwritten, rather than something I found fun that could be proud of.
 In the followings I will tell how I used Claude to build this project.
 
-First I picked the tools. React was given, I added Typescript and Vite. I skipped Next.js ( something I have been working with during my previous projects ). I could justify it since the game doesn't need server redenring
+First I picked the tools. React was given, I added Typescript and Vite. I skipped Next.js since the game doesn't need server redenring
 or SEO. For the component I looked at a few libraries, but non of them was quite as entertaining what I whised them to be. Eventually I went with Base UI because it is headless. It already handles accessibility and keyboard behaviour properly, so I could focus on the look
 and let me build the component over it.
 
