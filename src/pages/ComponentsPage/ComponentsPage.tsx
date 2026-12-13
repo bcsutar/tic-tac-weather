@@ -356,9 +356,14 @@ const ENTRIES: Entry[] = [
     base: 'Custom (CSS variables for the sky, steps() animation)',
     props: 'weatherKey: "sunny" | "cloudy" | "rain" | "snow" | "heat"',
     example: (
-      <div className={styles.demoScene}>
-        <WeatherScene weatherKey="rain" />
-      </div>
+      <>
+        <div className={styles.demoScene}>
+          <WeatherScene weatherKey="rain" />
+        </div>
+        <div className={styles.demoScene}>
+          <WeatherScene weatherKey="heat" />
+        </div>
+      </>
     ),
   },
   {

@@ -2,6 +2,7 @@
    this draws the clouds, rain, snow, sun and skyline. Every motion uses steps() for the pixel feel. */
 import type { CSSProperties } from 'react';
 import type { WeatherKey } from '../../../theme/weather';
+import { PixelIcon } from '../../atoms/PixelIcon';
 import styles from './WeatherScene.module.css';
 
 const CITY_PATH =
@@ -31,6 +32,19 @@ const FLAKES = Array.from({ length: 30 }, (_, i) => ({
   delay: `${(-(i % 7) / 2).toFixed(1)}s`,
 }));
 
+const EMBERS = Array.from({ length: 18 }, (_, i) => ({
+  left: `${(i * 41) % 100}%`,
+  size: `${3 + (i % 3)}px`,
+  duration: `${3 + ((i * 5) % 5)}s`,
+  delay: `${(-(i % 6) / 2).toFixed(1)}s`,
+}));
+
+const HEAT_FLAMES = Array.from({ length: 9 }, (_, i) => ({
+  left: `${(i * 13 + 4) % 96}%`,
+  size: 18 + (i % 3) * 6,
+  duration: `${(0.6 + (i % 4) * 0.2).toFixed(1)}s`,
+}));
+
 const CLOUDS = [0, 1, 2, 3].map((i) => ({
   top: `${40 + i * 62}px`,
   width: `${180 + (i % 2) * 90}px`,
@@ -42,7 +56,8 @@ export function WeatherScene({ weatherKey }: WeatherSceneProps) {
   const rainy = weatherKey === 'rain';
   const snowy = weatherKey === 'snow';
   const sunny = weatherKey === 'sunny';
-  const cloudCount = sunny ? 2 : weatherKey === 'snow' || weatherKey === 'heat' ? 0 : 4;
+  const heat = weatherKey === 'heat';
+  const cloudCount = sunny ? 2 : weatherKey === 'snow' || heat ? 0 : 4;
 
   return (
     <div className={styles.scene} aria-hidden="true">
@@ -50,6 +65,12 @@ export function WeatherScene({ weatherKey }: WeatherSceneProps) {
         <svg viewBox="0 0 20 20" width="220" height="220" className={styles.sun}>
           <path d={SUN_RAYS} fill="#FFC23D" className={styles.blink} />
           <path d={SUN_BODY} fill="#FFD23F" />
+        </svg>
+      )}
+      {heat && (
+        <svg viewBox="0 0 20 20" width="320" height="320" className={styles.heatSun}>
+          <path d={SUN_RAYS} fill="#E8430F" />
+          <path d={SUN_BODY} fill="#FF7A1F" />
         </svg>
       )}
       {CLOUDS.slice(0, cloudCount).map((cloud, index) => (
@@ -94,6 +115,20 @@ export function WeatherScene({ weatherKey }: WeatherSceneProps) {
             <div style={{ width: flake.size, height: flake.size }} className={styles.flakeDot} />
           </div>
         ))}
+      {heat &&
+        EMBERS.map((ember, index) => (
+          <div
+            key={index}
+            className={styles.ember}
+            style={{
+              left: ember.left,
+              width: ember.size,
+              height: ember.size,
+              animationDuration: ember.duration,
+              animationDelay: ember.delay,
+            }}
+          />
+        ))}
       <svg
         viewBox="0 0 1440 140"
         preserveAspectRatio="none"
@@ -102,6 +137,16 @@ export function WeatherScene({ weatherKey }: WeatherSceneProps) {
       >
         <path d={CITY_PATH} />
       </svg>
+      {heat &&
+        HEAT_FLAMES.map((flame, index) => (
+          <div
+            key={index}
+            className={styles.heatFlame}
+            style={{ left: flame.left, animationDuration: flame.duration }}
+          >
+            <PixelIcon name="flame" size={flame.size} />
+          </div>
+        ))}
     </div>
   );
 }
